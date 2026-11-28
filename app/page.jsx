@@ -8,7 +8,7 @@ export default function Home() {
   const [birthTime, setBirthTime] = useState("");
   const [gender, setGender] = useState("여성");
   const [calendar, setCalendar] = useState("양력");
-  const [category, setCategory] = useState("종합운");
+  const [category, setCategory] = useState("연애운");
   const [message, setMessage] = useState("");
 
   const times = [
@@ -70,15 +70,6 @@ export default function Home() {
     );
   }
 
-  const categories = [
-    "종합운",
-    "연애운",
-    "금전운",
-    "직업운",
-    "인간관계운",
-    "궁합"
-  ];
-
   return (
     <main
       style={{
@@ -108,45 +99,29 @@ export default function Home() {
           }}
         />
 
-        {/* 운세 종류 6개 */}
-        <div
-          style={{
-            position: "absolute",
-            left: "8%",
-            top: "45.5%",
-            width: "84%",
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gap: "8px",
-            zIndex: 5
-          }}
-        >
-          {categories.map((item) => (
-            <button
-              key={item}
-              onClick={() => setCategory(item)}
-              style={{
-                height: "34px",
-                borderRadius: "30px",
-                border: category === item
-                  ? "1px solid #f3d9ff"
-                  : "1px solid rgba(221,190,255,0.6)",
-                background: category === item
-                  ? "linear-gradient(135deg, #c78af4, #9460d2)"
-                  : "rgba(42,25,66,0.96)",
-                color: "white",
-                fontWeight: category === item ? "bold" : "normal",
-                fontSize: "clamp(10px, 2vw, 13px)",
-                boxShadow: category === item
-                  ? "0 0 13px #d9a2ff"
-                  : "none",
-                cursor: "pointer"
-              }}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
+        {/* 운세 종류 */}
+        {[
+          { name: "연애운", left: "9.5%" },
+          { name: "금전운", left: "30.3%" },
+          { name: "직업운", left: "51.1%" },
+          { name: "궁합", left: "71.9%" }
+        ].map((item) => (
+          <button
+            key={item.name}
+            onClick={() => setCategory(item.name)}
+            aria-label={item.name}
+            style={{
+              position: "absolute",
+              left: item.left,
+              top: "47.2%",
+              width: "18.7%",
+              height: "9.5%",
+              background: "transparent",
+              border: "none",
+              cursor: "pointer"
+            }}
+          />
+        ))}
 
         {/* 생년월일 */}
         <div
