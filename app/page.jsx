@@ -8,7 +8,7 @@ export default function Home() {
   const [birthTime, setBirthTime] = useState("");
   const [gender, setGender] = useState("여성");
   const [calendar, setCalendar] = useState("양력");
-  const [category, setCategory] = useState("종합운");
+  const [category, setCategory] = useState("연애운");
   const [message, setMessage] = useState("");
 
   const times = [
@@ -36,13 +36,27 @@ export default function Home() {
     zIndex: 3
   };
 
-  const choiceStyle = (selected) => ({
+  const optionStyle = (selected) => ({
     position: "absolute",
+    inset: 0,
+    width: "100%",
+    height: "100%",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    boxSizing: "border-box",
     borderRadius: "30px",
-    border: selected ? "2px solid #ffe6ff" : "2px solid transparent",
-    boxShadow: selected ? "0 0 13px #f2b5ff" : "none",
-    pointerEvents: "none",
-    inset: 0
+    border: selected
+      ? "1px solid #f3d9ff"
+      : "1px solid rgba(221,190,255,0.6)",
+    background: selected
+      ? "linear-gradient(135deg, #c78af4, #9460d2)"
+      : "rgba(42,25,66,0.96)",
+    color: "#ffffff",
+    fontWeight: selected ? "bold" : "normal",
+    fontSize: "clamp(9px, 1.8vw, 13px)",
+    boxShadow: selected ? "0 0 13px #d9a2ff" : "none",
+    pointerEvents: "none"
   });
 
   function submitFortune() {
@@ -57,21 +71,24 @@ export default function Home() {
   }
 
   return (
-    <main style={{
-      minHeight: "100vh",
-      background: "#160923",
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "flex-start",
-      padding: 0
-    }}>
-      <div style={{
-        position: "relative",
-        width: "100%",
-        maxWidth: "667px",
-        lineHeight: 0
-      }}>
-
+    <main
+      style={{
+        minHeight: "100vh",
+        background: "#160923",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "flex-start",
+        padding: 0
+      }}
+    >
+      <div
+        style={{
+          position: "relative",
+          width: "100%",
+          maxWidth: "667px",
+          lineHeight: 0
+        }}
+      >
         <img
           src="/dani-bg.webp"
           alt="단이의 비밀 상담소"
@@ -82,7 +99,7 @@ export default function Home() {
           }}
         />
 
-        {/* 운세 카드 */}
+        {/* 운세 종류 */}
         {[
           { name: "연애운", left: "9.5%" },
           { name: "금전운", left: "30.3%" },
@@ -91,8 +108,8 @@ export default function Home() {
         ].map((item) => (
           <button
             key={item.name}
-            aria-label={item.name}
             onClick={() => setCategory(item.name)}
+            aria-label={item.name}
             style={{
               position: "absolute",
               left: item.left,
@@ -107,24 +124,42 @@ export default function Home() {
         ))}
 
         {/* 생년월일 */}
-        <div style={{
-          position: "absolute",
-          left: "16.5%",
-          top: "66.7%",
-          width: "32%",
-          height: "3.7%"
-        }}>
+        <div
+          style={{
+            position: "absolute",
+            left: "16.5%",
+            top: "66.7%",
+            width: "32%",
+            height: "3.7%"
+          }}
+        >
           {birthDate && (
-            <span style={{
-              position: "absolute",
-              left: "12%",
-              top: "25%",
-              fontSize: "clamp(8px, 1.7vw, 13px)",
-              color: "#54356e",
-              lineHeight: 1
-            }}>
-              {birthDate}
-            </span>
+            <>
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  zIndex: 2,
+                  background: "rgba(245,235,255,0.97)",
+                  borderRadius: "8px",
+                  pointerEvents: "none"
+                }}
+              />
+              <span
+                style={{
+                  position: "absolute",
+                  left: "12%",
+                  top: "25%",
+                  zIndex: 4,
+                  fontSize: "clamp(8px, 1.7vw, 13px)",
+                  color: "#54356e",
+                  lineHeight: 1,
+                  pointerEvents: "none"
+                }}
+              >
+                {birthDate}
+              </span>
+            </>
           )}
 
           <input
@@ -137,24 +172,42 @@ export default function Home() {
         </div>
 
         {/* 태어난 시간 */}
-        <div style={{
-          position: "absolute",
-          left: "51.2%",
-          top: "66.7%",
-          width: "32%",
-          height: "3.7%"
-        }}>
+        <div
+          style={{
+            position: "absolute",
+            left: "51.2%",
+            top: "66.7%",
+            width: "32%",
+            height: "3.7%"
+          }}
+        >
           {birthTime && (
-            <span style={{
-              position: "absolute",
-              left: "12%",
-              top: "25%",
-              fontSize: "clamp(8px, 1.7vw, 13px)",
-              color: "#54356e",
-              lineHeight: 1
-            }}>
-              {birthTime}
-            </span>
+            <>
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  zIndex: 2,
+                  background: "rgba(245,235,255,0.97)",
+                  borderRadius: "8px",
+                  pointerEvents: "none"
+                }}
+              />
+              <span
+                style={{
+                  position: "absolute",
+                  left: "12%",
+                  top: "25%",
+                  zIndex: 4,
+                  fontSize: "clamp(8px, 1.7vw, 13px)",
+                  color: "#54356e",
+                  lineHeight: 1,
+                  pointerEvents: "none"
+                }}
+              >
+                {birthTime}
+              </span>
+            </>
           )}
 
           <select
@@ -165,12 +218,14 @@ export default function Home() {
           >
             <option value="">시간 모름</option>
             {times.map((time) => (
-              <option key={time} value={time}>{time}</option>
+              <option key={time} value={time}>
+                {time}
+              </option>
             ))}
           </select>
         </div>
 
-        {/* 성별 */}
+        {/* 여성 / 남성 */}
         {[
           { name: "여성", left: "16.5%" },
           { name: "남성", left: "33.8%" }
@@ -185,12 +240,16 @@ export default function Home() {
               top: "73.1%",
               width: "15.8%",
               height: "3.8%",
-              background: "transparent",
+              padding: 0,
               border: "none",
-              cursor: "pointer"
+              background: "transparent",
+              cursor: "pointer",
+              zIndex: 5
             }}
           >
-            <span style={choiceStyle(gender === item.name)} />
+            <span style={optionStyle(gender === item.name)}>
+              {item.name}
+            </span>
           </button>
         ))}
 
@@ -209,16 +268,20 @@ export default function Home() {
               top: "73.1%",
               width: "15.8%",
               height: "3.8%",
-              background: "transparent",
+              padding: 0,
               border: "none",
-              cursor: "pointer"
+              background: "transparent",
+              cursor: "pointer",
+              zIndex: 5
             }}
           >
-            <span style={choiceStyle(calendar === item.name)} />
+            <span style={optionStyle(calendar === item.name)}>
+              {item.name}
+            </span>
           </button>
         ))}
 
-        {/* 운명 상담 버튼 */}
+        {/* 상담 시작 버튼 */}
         <button
           onClick={submitFortune}
           aria-label="단이에게 운명 물어보기"
@@ -235,7 +298,6 @@ export default function Home() {
           }}
         />
 
-        {/* 안내 메시지 */}
         {message && (
           <div
             role="status"
@@ -263,7 +325,6 @@ export default function Home() {
             </div>
           </div>
         )}
-
       </div>
     </main>
   );
