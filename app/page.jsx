@@ -1,540 +1,236 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-const daniImage =
-  "https://raw.githubusercontent.com/bolt014/dani-fortune/main/%EB%8B%A8%EC%9D%B4.webp";
-
-const sparklePositions = [
-  [8, 12], [18, 28], [83, 14], [92, 32],
-  [12, 65], [88, 72], [25, 85], [72, 88],
-  [48, 10], [60, 22], [5, 45], [95, 52],
-  [36, 72], [68, 55], [50, 92], [78, 38],
-];
-
-const messages = {
-  love: [
-    "언니, 연애운이 궁금해?",
-    "좋은 인연도 보이지만 무작정 기다리기만 하면 안 돼.",
-    "상대 마음도 중요하지만 언니 마음부터 챙겨."
-  ],
-  money: [
-    "돈복을 보러 왔구나?",
-    "들어오는 돈만큼 나가는 돈도 살펴야 해.",
-    "이번엔 지갑 단속부터 하자. 알겠지?"
-  ],
-  work: [
-    "일과 진로가 고민이야?",
-    "기회가 와도 준비가 안 되어 있으면 놓칠 수 있어.",
-    "언니가 진짜 원하는 게 뭔지부터 보자."
-  ],
-  people: [
-    "인간관계 때문에 머리 아프지?",
-    "모든 사람에게 좋은 사람일 필요는 없어.",
-    "언니를 함부로 대하는 사람까지 챙기진 마."
-  ]
+const frames = {
+  idle: "/dani-idle.png",
+  smile: "/dani-smile.png",
+  talk: "/dani-talk.png",
+  wave: "/dani-wave.png",
 };
 
+const lines = [
+  "언니, 오늘은 무슨 비밀을 알고 싶어서 찾아왔어?",
+  "좋은 말만 해주진 않을 거야. 가끔은 따끔한 말도 필요하거든.",
+  "에구, 표정 보니까 벌써 마음속에 고민이 한가득이네?",
+  "운명은 정해져 있어도 선택은 언니 몫이야. 알겠지?",
+];
+
 export default function Home() {
-  const [message, setMessage] = useState(
-    "어머, 어서 와! 여기가 궁금했구나? 🔮"
-  );
-  const [topic, setTopic] = useState("");
-  const [step, setStep] = useState(0);
-  const [showForm, setShowForm] = useState(false);
+  const [expression, setExpression] = useState("idle");
+  const [lineIndex, setLineIndex] = useState(0);
+  const [topic, setTopic] = useState("오늘의 운세");
+  const [birth, setBirth] = useState("");
+  const [birthTime, setBirthTime] = useState("");
 
-  function chooseTopic(key) {
-    setTopic(key);
-    setStep(0);
-    setMessage(messages[key][0]);
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setExpression((current) =>
+        current === "idle" ? "smile" : "idle"
+      );
+    }, 3500);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  function nextLine() {
+    setLineIndex((current) => (current + 1) % lines.length);
+    setExpression("talk");
+    setTimeout(() => setExpression("smile"), 1200);
   }
 
-  function nextMessage() {
-    if (!topic) {
-      setMessage("먼저 어떤 고민인지 골라봐, 언니~");
-      return;
-    }
-
-    const next = Math.min(step + 1, messages[topic].length - 1);
-    setStep(next);
-    setMessage(messages[topic][next]);
-  }
-
-  function startConsult() {
-    setShowForm(true);
-    setMessage("좋아. 이제 언니의 생년월일을 알려줘. 🔮");
-  }
-
-  function submitBirth(e) {
-    e.preventDefault();
-    setMessage("좋아! 이제 사주 풀이를 준비해 볼게. 💜");
-    alert("입력 확인 완료! 실제 사주 계산 기능은 다음 단계에서 연결할게.");
+  function wave() {
+    setExpression("wave");
+    setTimeout(() => setExpression("idle"), 1500);
   }
 
   return (
-    <main className="dani-page">
-      <div className="moon moon-one">☾</div>
-      <div className="moon moon-two">✦</div>
+    <main style={{
+      minHeight: "100vh",
+      background: "linear-gradient(180deg, #eadcff, #fff5fc, #e8d9ff)",
+      color: "#593b78",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: "28px 18px",
+      textAlign: "center",
+      overflow: "hidden",
+      position: "relative",
+    }}>
+      <style>{`
+        @keyframes sparkle {
+          0%, 100% { opacity: .25; transform: scale(.7) rotate(0deg); }
+          50% { opacity: 1; transform: scale(1.2) rotate(25deg); }
+        }
+        @keyframes float {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-9px); }
+        }
+        @keyframes appear {
+          from { opacity: 0; transform: translateY(12px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .sparkle {
+          position: absolute;
+          color: white;
+          animation: sparkle 2s infinite ease-in-out;
+          pointer-events: none;
+        }
+        .dani {
+          width: min(75vw, 340px);
+          height: 340px;
+          object-fit: contain;
+          animation: float 3s ease-in-out infinite;
+          filter: drop-shadow(0 12px 18px #a67bd655);
+          transition: opacity .2s ease;
+        }
+        .speech {
+          animation: appear .4s ease;
+          background: #ffffffd9;
+          border: 1px solid #e4cfff;
+          border-radius: 22px;
+          padding: 18px 22px;
+          max-width: 430px;
+          box-shadow: 0 8px 25px #a67bd522;
+          line-height: 1.7;
+          font-weight: 600;
+        }
+        .magic-button {
+          border: 0;
+          border-radius: 30px;
+          background: linear-gradient(135deg, #9c70d5, #7650ae);
+          color: white;
+          padding: 13px 24px;
+          font-size: 15px;
+          font-weight: bold;
+          cursor: pointer;
+          box-shadow: 0 5px 15px #8d65bd55;
+        }
+        .topic-button {
+          border: 1px solid #d8c1f1;
+          border-radius: 20px;
+          padding: 10px 15px;
+          color: #75519b;
+          background: #ffffffb8;
+          cursor: pointer;
+          font-weight: 600;
+        }
+        input {
+          border: 1px solid #d8c1f1;
+          border-radius: 12px;
+          padding: 12px;
+          background: white;
+          color: #593b78;
+          font-size: 15px;
+        }
+      `}</style>
 
-      {sparklePositions.map(([x, y], i) => (
+      {Array.from({ length: 24 }).map((_, i) => (
         <span
           key={i}
           className="sparkle"
           style={{
-            left: `${x}%`,
-            top: `${y}%`,
-            animationDelay: `${i * 0.35}s`,
+            left: `${(i * 37) % 100}%`,
+            top: `${(i * 53) % 100}%`,
+            fontSize: `${12 + (i % 3) * 8}px`,
+            animationDelay: `${i * 0.17}s`,
           }}
         >
-          {i % 3 === 0 ? "✦" : i % 3 === 1 ? "✧" : "⋆"}
+          ✦
         </span>
       ))}
 
-      <div className="magic-orb orb-one" />
-      <div className="magic-orb orb-two" />
+      <div style={{ fontSize: 13, letterSpacing: 4, marginBottom: 10 }}>
+        ✧ SECRET FORTUNE ✧
+      </div>
 
-      <header className="top">
-        <div className="brand">✧ SECRET FORTUNE ✧</div>
-        <div className="brand-sub">단이의 비밀 상담소</div>
-      </header>
+      <h1 style={{ fontSize: 30, margin: "0 0 8px", fontWeight: 800 }}>
+        단이의 비밀 상담소
+      </h1>
 
-      <section className="hero">
-        <div className="intro">
-          <span className="eyebrow">A LITTLE MAGIC FOR YOU</span>
-          <h1>
-            오늘의 운명,
-            <br />
-            살짝 들여다볼까?
-          </h1>
-          <p>
-            아무에게도 말 못 한 고민까지
-            <br />
-            단이가 살짝 들어줄게.
-          </p>
-        </div>
+      <p style={{ fontSize: 14, opacity: .75, marginBottom: 10 }}>
+        오늘도 비밀스러운 운명의 문이 열렸어.
+      </p>
 
-        <div className="character-area">
-          <div className="aura" />
-          <div className="character-glow">✧</div>
-          <img
-            src={daniImage}
-            alt="단이 캐릭터"
-            className="dani-character"
-          />
-          <div className="character-star star-a">✦</div>
-          <div className="character-star star-b">✧</div>
-          <div className="character-star star-c">⋆</div>
-        </div>
+      <img
+        key={expression}
+        src={frames[expression]}
+        alt="단이"
+        className="dani"
+        onError={(e) => {
+          e.currentTarget.src = "/dani-idle.png";
+        }}
+      />
 
-        <div className="dialogue">
-          <div className="dialogue-name">💜 단이</div>
-          <p key={message} className="dialogue-text">
-            {message}
-          </p>
-          <button className="next-button" onClick={nextMessage}>
-            단이 말 더 듣기 ✨
-          </button>
-        </div>
-      </section>
+      <div className="speech" style={{ marginTop: 4, marginBottom: 18 }}>
+        {lines[lineIndex]}
+      </div>
 
-      <section className="consult">
-        <div className="section-label">✧ WHAT'S ON YOUR MIND? ✧</div>
-        <h2>어떤 고민이 있어?</h2>
-        <p className="section-desc">
-          단이에게 가장 궁금한 이야기를 골라줘.
-        </p>
+      <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
+        <button className="magic-button" onClick={nextLine}>
+          단이와 대화하기 ✨
+        </button>
+        <button className="topic-button" onClick={wave}>
+          단이에게 인사하기 👋
+        </button>
+      </div>
 
-        <div className="topic-grid">
-          {[
-            ["love", "♡", "연애운"],
-            ["money", "₩", "금전운"],
-            ["work", "✧", "직업운"],
-            ["people", "☾", "인간관계"],
-          ].map(([key, icon, label]) => (
+      <div style={{
+        width: "min(100%, 390px)",
+        marginTop: 32,
+        padding: 22,
+        borderRadius: 24,
+        background: "#ffffffa8",
+        border: "1px solid #e4d2fa",
+        boxShadow: "0 8px 30px #a67bd522",
+      }}>
+        <h2 style={{ fontSize: 20, margin: "0 0 16px" }}>
+          ✧ 운명의 상담 시작하기 ✧
+        </h2>
+
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", marginBottom: 16 }}>
+          {["오늘의 운세", "연애운", "금전운", "직업운", "인간관계"].map((item) => (
             <button
-              key={key}
-              className={`topic-card ${topic === key ? "selected" : ""}`}
-              onClick={() => chooseTopic(key)}
+              key={item}
+              className="topic-button"
+              onClick={() => setTopic(item)}
+              style={{
+                background: topic === item ? "#e8d8ff" : "#ffffffb8",
+                borderColor: topic === item ? "#a77bd8" : "#d8c1f1",
+              }}
             >
-              <span>{icon}</span>
-              {label}
+              {item}
             </button>
           ))}
         </div>
 
-        <button className="main-button" onClick={startConsult}>
-          내 사주 보러 가기 ✨
-        </button>
+        <p style={{ fontWeight: 700, marginBottom: 10 }}>
+          선택한 상담: {topic}
+        </p>
 
-        {showForm && (
-          <form className="birth-form" onSubmit={submitBirth}>
-            <h3>🔮 단이에게 태어난 정보를 알려줘</h3>
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <input
+            type="date"
+            value={birth}
+            onChange={(e) => setBirth(e.target.value)}
+          />
+          <input
+            type="time"
+            value={birthTime}
+            onChange={(e) => setBirthTime(e.target.value)}
+          />
+        </div>
 
-            <label>이름 또는 부르는 이름</label>
-            <input placeholder="예: 언니" />
+        <p style={{ fontSize: 12, opacity: .65, marginTop: 12 }}>
+          아직 실제 사주 분석은 연결 전이야. 다음 단계에서 생년월일과 운세 분석 기능을 연결할 거야.
+        </p>
+      </div>
 
-            <label>생년월일</label>
-            <input type="date" required />
-
-            <label>태어난 시간</label>
-            <input type="time" />
-
-            <label>성별</label>
-            <select required defaultValue="">
-              <option value="" disabled>선택해 줘</option>
-              <option value="female">여성</option>
-              <option value="male">남성</option>
-              <option value="other">선택 안 함</option>
-            </select>
-
-            <button type="submit" className="main-button">
-              단이에게 알려주기 💜
-            </button>
-          </form>
-        )}
-      </section>
-
-      <footer>
-        <div>✧ SECRET FORTUNE ✧</div>
-        <p>당신의 작은 비밀 상담소</p>
-      </footer>
-
-      <style jsx>{`
-        * {
-          box-sizing: border-box;
-        }
-
-        .dani-page {
-          min-height: 100vh;
-          overflow: hidden;
-          position: relative;
-          color: #fffaff;
-          background:
-            radial-gradient(ellipse at 50% 35%, #8861bd 0%, transparent 42%),
-            radial-gradient(ellipse at 10% 80%, #573c91 0%, transparent 45%),
-            linear-gradient(155deg, #21143d, #39245d 50%, #211637);
-          font-family: Arial, sans-serif;
-          padding: 28px 20px 50px;
-        }
-
-        .top {
-          position: relative;
-          z-index: 2;
-          text-align: center;
-          margin-bottom: 22px;
-        }
-
-        .brand {
-          color: #f5dfff;
-          font-size: 12px;
-          letter-spacing: 5px;
-          text-shadow: 0 0 14px #e9baff;
-        }
-
-        .brand-sub {
-          margin-top: 9px;
-          color: #ead7ff;
-          font-size: 15px;
-          letter-spacing: 3px;
-        }
-
-        .hero {
-          position: relative;
-          z-index: 1;
-          max-width: 680px;
-          margin: auto;
-          text-align: center;
-        }
-
-        .eyebrow, .section-label {
-          color: #e7c6ff;
-          font-size: 11px;
-          letter-spacing: 4px;
-        }
-
-        h1 {
-          font-size: clamp(32px, 7vw, 48px);
-          line-height: 1.4;
-          margin: 17px 0;
-          text-shadow: 0 0 25px #d5a8ff;
-        }
-
-        .intro p, .section-desc {
-          color: #e1d1f4;
-          line-height: 1.9;
-          font-size: 14px;
-        }
-
-        .character-area {
-          position: relative;
-          width: min(100%, 420px);
-          height: 350px;
-          margin: 0 auto;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .aura {
-          position: absolute;
-          width: 260px;
-          height: 260px;
-          border-radius: 50%;
-          background: #d8a8ff;
-          filter: blur(75px);
-          opacity: .38;
-          animation: aura 4s ease-in-out infinite alternate;
-        }
-
-        .dani-character {
-          position: relative;
-          z-index: 2;
-          width: 100%;
-          max-height: 350px;
-          object-fit: contain;
-          filter: drop-shadow(0 0 16px #e7c0ff)
-                  drop-shadow(0 0 38px #c18bff);
-          animation: float 3.5s ease-in-out infinite;
-        }
-
-        .character-glow {
-          position: absolute;
-          z-index: 1;
-          color: #fff;
-          font-size: 100px;
-          text-shadow: 0 0 35px #fff, 0 0 70px #d8a5ff;
-          animation: rotate 18s linear infinite;
-        }
-
-        .character-star {
-          position: absolute;
-          z-index: 3;
-          color: #fff5c7;
-          text-shadow: 0 0 15px #fff, 0 0 25px #d9a6ff;
-          animation: twinkle 1.8s infinite alternate;
-        }
-
-        .star-a { top: 22%; left: 8%; font-size: 28px; }
-        .star-b { top: 30%; right: 8%; font-size: 35px; }
-        .star-c { bottom: 18%; right: 18%; font-size: 24px; }
-
-        .dialogue {
-          max-width: 440px;
-          margin: -4px auto 0;
-          padding: 22px;
-          border: 1px solid #e9caff88;
-          border-radius: 22px;
-          background: #ffffff12;
-          box-shadow: 0 0 30px #d9a9ff30, inset 0 0 20px #fff1;
-          backdrop-filter: blur(12px);
-        }
-
-        .dialogue-name {
-          color: #f1cfff;
-          font-size: 13px;
-          text-align: left;
-        }
-
-        .dialogue-text {
-          min-height: 48px;
-          line-height: 1.8;
-          font-size: 16px;
-          animation: appear .4s ease;
-        }
-
-        button {
-          cursor: pointer;
-          font: inherit;
-          transition: .25s;
-        }
-
-        button:hover {
-          transform: translateY(-3px);
-          filter: brightness(1.12);
-        }
-
-        .next-button {
-          color: white;
-          background: #ffffff18;
-          border: 1px solid #e7c8ff88;
-          padding: 10px 20px;
-          border-radius: 30px;
-          font-size: 13px;
-        }
-
-        .consult {
-          position: relative;
-          z-index: 1;
-          max-width: 540px;
-          margin: 80px auto 0;
-          text-align: center;
-        }
-
-        h2 {
-          font-size: 27px;
-          margin: 15px 0 8px;
-        }
-
-        .topic-grid {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 12px;
-          margin: 28px 0;
-        }
-
-        .topic-card {
-          border: 1px solid #e8caff55;
-          border-radius: 17px;
-          background: #ffffff12;
-          color: white;
-          padding: 20px;
-          font-size: 15px;
-        }
-
-        .topic-card span {
-          display: block;
-          font-size: 25px;
-          color: #f4d3ff;
-          margin-bottom: 8px;
-        }
-
-        .topic-card.selected {
-          background: #c18bff55;
-          border-color: #f4d5ff;
-          box-shadow: 0 0 20px #d4a1ff55;
-        }
-
-        .main-button {
-          display: block;
-          width: 100%;
-          padding: 17px;
-          border: 0;
-          border-radius: 40px;
-          color: #48265f;
-          font-weight: bold;
-          background: linear-gradient(100deg, #f6d8ff, #d9b5ff, #fff0d2);
-          box-shadow: 0 0 25px #d8a5ff66;
-        }
-
-        .birth-form {
-          margin-top: 25px;
-          padding: 24px;
-          text-align: left;
-          border: 1px solid #e9caff66;
-          border-radius: 20px;
-          background: #ffffff12;
-        }
-
-        .birth-form h3 {
-          text-align: center;
-          margin-bottom: 24px;
-        }
-
-        .birth-form label {
-          display: block;
-          margin: 15px 0 8px;
-          color: #ead7ff;
-          font-size: 13px;
-        }
-
-        .birth-form input, .birth-form select {
-          width: 100%;
-          padding: 13px;
-          border: 1px solid #e9caff66;
-          border-radius: 10px;
-          color: #fff;
-          background: #33234f;
-        }
-
-        .birth-form .main-button {
-          margin-top: 25px;
-        }
-
-        footer {
-          position: relative;
-          z-index: 1;
-          margin-top: 85px;
-          text-align: center;
-          color: #d8c3ef;
-          font-size: 12px;
-          letter-spacing: 2px;
-        }
-
-        footer p {
-          letter-spacing: 1px;
-        }
-
-        .sparkle {
-          position: absolute;
-          color: #fff5d9;
-          font-size: 19px;
-          pointer-events: none;
-          text-shadow: 0 0 12px #fff, 0 0 25px #d8a5ff;
-          animation: twinkle 2.5s infinite alternate;
-        }
-
-        .moon {
-          position: absolute;
-          color: #f4d8ff;
-          text-shadow: 0 0 20px #e3baff;
-        }
-
-        .moon-one { top: 18%; left: 7%; font-size: 55px; }
-        .moon-two { top: 48%; right: 8%; font-size: 35px; }
-
-        .magic-orb {
-          position: absolute;
-          width: 7px;
-          height: 7px;
-          border-radius: 50%;
-          background: white;
-          box-shadow: 0 0 20px 7px #e2b8ff;
-          animation: twinkle 2s infinite alternate;
-        }
-
-        .orb-one { top: 25%; left: 20%; }
-        .orb-two { top: 68%; right: 20%; }
-
-        @keyframes float {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-13px); }
-        }
-
-        @keyframes twinkle {
-          from { opacity: .3; transform: scale(.7) rotate(0deg); }
-          to { opacity: 1; transform: scale(1.3) rotate(25deg); }
-        }
-
-        @keyframes aura {
-          from { opacity: .2; transform: scale(.85); }
-          to { opacity: .55; transform: scale(1.15); }
-        }
-
-        @keyframes rotate {
-          to { transform: rotate(360deg); }
-        }
-
-        @keyframes appear {
-          from { opacity: 0; transform: translateY(8px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 480px) {
-          .dani-page { padding: 25px 16px 40px; }
-          .character-area { height: 290px; }
-          .dani-character { max-height: 290px; }
-          .moon-one { left: 2%; }
-          .moon-two { right: 3%; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          *, *::before, *::after {
-            animation-duration: .01ms !important;
-            animation-iteration-count: 1 !important;
-          }
-        }
-      `}</style>
+      <p style={{ fontSize: 12, opacity: .6, marginTop: 25 }}>
+        ✧ 당신만을 위한 비밀스러운 운명의 이야기 ✧
+      </p>
     </main>
   );
 }
