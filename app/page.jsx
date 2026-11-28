@@ -1,435 +1,303 @@
-
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 
-export default function Home() {
-  const [birth, setBirth] = useState("");
-  const [time, setTime] = useState("");
-  const [gender, setGender] = useState("여성");
+const CATEGORIES = [
+  { id: "love", title: "연애운", sub: "사랑의 흐름", icon: "💜" },
+  { id: "money", title: "금전운", sub: "재물의 기운", icon: "🪙" },
+  { id: "career", title: "직업운", sub: "일과 성공", icon: "✦" },
+  { id: "match", title: "궁합", sub: "두 사람의 인연", icon: "☯" },
+];
 
-  const dani =
-    "https://raw.githubusercontent.com/bolt014/dani-fortune/main/%EB%8B%A8%EC%9D%B4.webp";
+const TIME_OPTIONS = [
+  "모름 (시간 미상)",
+  "자시 (23:30 ~ 01:29)",
+  "축시 (01:30 ~ 03:29)",
+  "인시 (03:30 ~ 05:29)",
+  "묘시 (05:30 ~ 07:29)",
+  "진시 (07:30 ~ 09:29)",
+  "사시 (09:30 ~ 11:29)",
+  "오시 (11:30 ~ 13:29)",
+  "미시 (13:30 ~ 15:29)",
+  "신시 (15:30 ~ 17:29)",
+  "유시 (17:30 ~ 19:29)",
+  "술시 (19:30 ~ 21:29)",
+  "해시 (21:30 ~ 23:29)",
+];
 
-  const menus = [
-    ["♡", "연애운", "내 사랑은 언제 찾아올까?"],
-    ["✧", "금전운", "돈이 들어오는 시기는?"],
-    ["☾", "종합운", "앞으로 내 운명은?"],
-    ["♢", "궁합", "우리 둘은 잘 맞을까?"],
-    ["✿", "직업운", "나에게 맞는 길은?"],
-    ["☆", "인간관계", "내 주변 사람들의 속마음"],
-  ];
+export default function DaniSecretFortunePage() {
+  const [selectedCategory, setSelectedCategory] = useState("love");
+  const [birthDate, setBirthDate] = useState("");
+  const [birthTime, setBirthTime] = useState("");
+  const [gender, setGender] = useState("female");
+  const [calendarType, setCalendarType] = useState("solar");
+  const [result, setResult] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!birthDate) {
+      alert("생년월일을 선택해 줘, 언니!");
+      return;
+    }
+
+    setLoading(true);
+    setResult("");
+
+    const catLabel =
+      CATEGORIES.find((c) => c.id === selectedCategory)?.title || "종합운";
+    const genderLabel = gender === "female" ? "여성" : "남성";
+    const calLabel = calendarType === "solar" ? "양력" : "음력";
+
+    // TODO: 나중에 만세력 계산 + AI API(/api/fortune) 연동으로 교체
+    setTimeout(() => {
+      setResult(
+        `[${calLabel} ${birthDate} · ${birthTime || "시간 미상"} · ${genderLabel}] ` +
+          `단이가 본 '${catLabel}' 미리보기야! 나중에 AI 풀이 API를 연결하면 여기에 진짜 상세 운세가 뜨게 만들 수 있어.`
+      );
+      setLoading(false);
+    }, 600);
+  };
 
   return (
-    <main className="site">
-      <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap');
-        * { box-sizing: border-box; }
-        body { margin: 0; background: #f8efff; }
-        .site {
-          min-height: 100vh;
-          overflow: hidden;
-          color: #55366e;
-          font-family: 'Gowun Dodum', sans-serif;
-          background:
-            radial-gradient(ellipse at 50% 20%, #fff 0%, transparent 42%),
-            linear-gradient(180deg,#f5eaff,#fceeff 55%,#f8e5fa);
-        }
-        .nav {
-          max-width: 1160px;
-          margin: auto;
-          padding: 24px;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-        }
-        .logo {
-          font-family: 'Jua', sans-serif;
-          color: #8153a2;
-          font-size: 25px;
-          letter-spacing: 2px;
-        }
-        .nav small { color: #9b7bad; letter-spacing: 2px; }
-        .hero {
-          position: relative;
-          padding: 48px 20px 80px;
-          text-align: center;
-        }
-        .hero:before {
-          content: "";
-          position: absolute;
-          width: 700px;
-          height: 550px;
-          border-radius: 50%;
-          background: #e7caff;
-          filter: blur(85px);
-          opacity: .55;
-          left: 50%;
-          top: 120px;
-          transform: translateX(-50%);
-          pointer-events: none;
-        }
-        .intro {
-          position: relative;
-          color: #a17ab9;
-          font-size: 13px;
-          letter-spacing: 4px;
-        }
-        h1 {
-          position: relative;
-          font-family: 'Jua', sans-serif;
-          font-size: clamp(32px,5vw,52px);
-          color: #744b91;
-          margin: 17px 0 12px;
-          text-shadow: 0 4px 0 white, 0 0 24px #dfbaff;
-        }
-        .subtitle {
-          position: relative;
-          color: #9b7eaa;
-          font-size: 15px;
-        }
-        .scene {
-          max-width: 1050px;
-          height: 570px;
-          margin: 35px auto 0;
-          position: relative;
-          border-radius: 46% 46% 35px 35px;
-          overflow: hidden;
-          border: 5px solid rgba(255,255,255,.9);
-          outline: 1px solid #d6b2e9;
-          background:
-            radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.95),transparent 33%),
-            radial-gradient(ellipse at 50% 100%,#b68bd2,transparent 58%),
-            linear-gradient(180deg,#d9c0f4,#bda0dd 55%,#8d69ae);
-          box-shadow: 0 18px 45px rgba(126,79,158,.18);
-        }
-        .scene:before {
-          content: "";
-          position: absolute;
-          inset: 18px;
-          border: 1px solid rgba(255,255,255,.65);
-          border-radius: 46% 46% 27px 27px;
-        }
-        .moon {
-          position: absolute;
-          top: 50px;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 260px;
-          height: 260px;
-          border-radius: 50%;
-          border: 1px solid rgba(255,255,255,.65);
-          box-shadow: 0 0 0 15px rgba(255,255,255,.08),
-                      0 0 0 32px rgba(255,255,255,.07),
-                      0 0 60px rgba(255,255,255,.7);
-        }
-        .moon:after {
-          content: "✧";
-          position: absolute;
-          color: white;
-          font-size: 70px;
-          top: 60px;
-          left: 90px;
-          opacity: .65;
-        }
-        .window {
-          position: absolute;
-          top: 105px;
-          width: 130px;
-          height: 230px;
-          border: 5px solid #f3d9a7;
-          border-radius: 100px 100px 18px 18px;
-          background:
-            linear-gradient(90deg,transparent 48%,#f4dba9 49%,#f4dba9 51%,transparent 52%),
-            linear-gradient(180deg,transparent 48%,#f4dba9 49%,#f4dba9 51%,transparent 52%),
-            linear-gradient(145deg,#d5b8f2,#8b69b8);
-          box-shadow: 0 0 20px rgba(255,255,255,.5);
-        }
-        .window.left { left: 8%; }
-        .window.right { right: 8%; }
-        .dani-wrap {
-          position: absolute;
-          z-index: 3;
-          top: 70px;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 350px;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-        }
-        .bubble {
-          background: #fffaff;
-          border: 2px solid #e5c8f3;
-          color: #80589b;
-          padding: 15px 24px;
-          border-radius: 22px;
-          box-shadow: 0 7px 20px rgba(91,52,117,.12);
-          font-size: 15px;
-          position: relative;
-          z-index: 2;
-        }
-        .bubble:after {
-          content: "";
-          position: absolute;
-          width: 13px;
-          height: 13px;
-          background: #fffaff;
-          border-right: 2px solid #e5c8f3;
-          border-bottom: 2px solid #e5c8f3;
-          bottom: -8px;
-          left: 50%;
-          transform: translateX(-50%) rotate(45deg);
-        }
-        .dani {
-          width: 100%;
-          height: 360px;
-          object-fit: contain;
-          margin-top: 10px;
-          filter: drop-shadow(0 12px 15px rgba(66,36,91,.2));
-        }
-        .dani-label {
-          font-family: 'Jua', sans-serif;
-          color: white;
-          font-size: 23px;
-          letter-spacing: 5px;
-          text-shadow: 0 2px 8px #78539a;
-          margin-top: -4px;
-        }
-        .decoration {
-          position: absolute;
-          color: #fff4c9;
-          text-shadow: 0 0 13px white;
-          animation: sparkle 2.8s ease-in-out infinite alternate;
-          pointer-events: none;
-        }
-        .d1 { left: 23%; top: 100px; font-size: 36px; }
-        .d2 { right: 22%; top: 155px; font-size: 28px; animation-delay: .7s; }
-        .d3 { left: 30%; bottom: 100px; font-size: 24px; animation-delay: 1s; }
-        .d4 { right: 30%; bottom: 120px; font-size: 36px; animation-delay: .4s; }
-        .d5 { left: 12%; bottom: 170px; font-size: 30px; }
-        .d6 { right: 12%; bottom: 180px; font-size: 30px; }
-        @keyframes sparkle {
-          from { opacity: .45; transform: scale(.8) rotate(-10deg); }
-          to { opacity: 1; transform: scale(1.15) rotate(10deg); }
-        }
-        .crystal {
-          position: absolute;
-          bottom: 48px;
-          width: 95px;
-          height: 115px;
-          border-radius: 50% 50% 42% 42%;
-          background: radial-gradient(circle at 30% 25%,white,#e9d7ff 12%,#a77dcc 40%,#65417f 75%);
-          border: 3px solid rgba(255,255,255,.8);
-          box-shadow: 0 0 30px #e9cfff, inset -10px -10px 20px rgba(53,24,73,.35);
-        }
-        .crystal.left { left: 14%; }
-        .crystal.right { right: 14%; transform: scale(.75); }
-        .shelf {
-          position: absolute;
-          bottom: 28px;
-          left: 0;
-          right: 0;
-          height: 18px;
-          background: linear-gradient(#f4dcae,#b88952,#f9e3b5);
-          box-shadow: 0 5px 15px rgba(61,33,82,.25);
-        }
-        .section {
-          max-width: 1080px;
-          margin: auto;
-          padding: 65px 24px;
-        }
-        .heading { text-align: center; margin-bottom: 34px; }
-        .heading small { color: #a27ab9; letter-spacing: 4px; }
-        .heading h2 {
-          font-family: 'Jua', sans-serif;
-          font-size: 32px;
-          color: #744b91;
-          margin: 12px 0;
-        }
-        .heading p { color: #a58aad; font-size: 14px; }
-        .cards {
-          display: grid;
-          grid-template-columns: repeat(3,1fr);
-          gap: 18px;
-        }
-        .card {
-          text-align: center;
-          padding: 27px 15px;
-          border-radius: 25px;
-          background: linear-gradient(145deg,#fffaff,#f1e2fb);
-          border: 1px solid white;
-          box-shadow: 0 8px 25px rgba(117,76,145,.11);
-          transition: .25s;
-        }
-        .card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(117,76,145,.2); }
-        .card-icon { font-size: 32px; color: #a47ac1; }
-        .card h3 { font-family: 'Jua',sans-serif; font-size: 20px; margin: 12px 0 7px; color: #75518d; }
-        .card p { font-size: 12px; color: #aa91b5; margin: 0; }
-        .form-box {
-          max-width: 650px;
-          margin: auto;
-          padding: 35px;
-          border-radius: 30px;
-          background: linear-gradient(145deg,#fffaff,#f0e0fa);
-          border: 2px solid white;
-          box-shadow: 0 12px 35px rgba(117,76,145,.13);
-        }
-        .form-box label { display: block; margin: 18px 0 8px; color: #89639f; font-size: 14px; }
-        .form-box input {
-          width: 100%;
-          padding: 14px;
-          border-radius: 13px;
-          border: 1px solid #e0c8ef;
-          color: #67447e;
-          background: white;
-          outline: none;
-        }
-        .gender { display: flex; gap: 10px; }
-        .gender button {
-          flex: 1;
-          padding: 13px;
-          border-radius: 13px;
-          border: 1px solid #dfc5ef;
-          background: white;
-          color: #89639f;
-          cursor: pointer;
-        }
-        .gender button.active { background: #b18acb; color: white; border-color: #b18acb; }
-        .submit {
-          width: 100%;
-          border: 0;
-          border-radius: 15px;
-          padding: 17px;
-          margin-top: 25px;
-          color: white;
-          background: linear-gradient(100deg,#a77bc2,#c69edb);
-          box-shadow: 0 6px 15px rgba(133,87,163,.2);
-          font-family: 'Jua',sans-serif;
-          font-size: 18px;
-          cursor: pointer;
-        }
-        footer { text-align: center; padding: 30px; color: #a88ab7; font-size: 12px; }
-        @media(max-width:700px) {
-          .nav { padding: 18px; }
-          .logo { font-size: 20px; }
-          .nav small { font-size: 10px; }
-          .hero { padding-top: 40px; }
-          .scene { height: 470px; border-radius: 46% 46% 25px 25px; }
-          .window { width: 65px; height: 150px; top: 120px; }
-          .window.left { left: 3%; }
-          .window.right { right: 3%; }
-          .dani-wrap { top: 78px; width: 65%; }
-          .dani { height: 295px; }
-          .bubble { font-size: 11px; padding: 12px 13px; white-space: nowrap; }
-          .crystal { width: 55px; height: 70px; bottom: 45px; }
-          .crystal.left { left: 7%; }
-          .crystal.right { right: 7%; }
-          .cards { grid-template-columns: repeat(2,1fr); gap: 12px; }
-          .card { padding: 22px 9px; }
-          .heading h2 { font-size: 27px; }
-          .form-box { padding: 23px 18px; }
-          .d1 { left: 12%; }
-          .d2 { right: 12%; }
-        }
-      `}</style>
+    <div className="min-h-screen bg-[#120824] text-purple-50 flex flex-col items-center selection:bg-fuchsia-500 selection:text-white">
+      {/* 상단 네비게이션 바 */}
+      <header className="w-full max-w-5xl px-4 py-3 flex items-center justify-between border-b border-purple-400/20 bg-[#1a0b33]/80 backdrop-blur-md sticky top-0 z-20">
+        <a
+          href="#"
+          className="flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-wider text-purple-100"
+        >
+          <span>🌙</span>
+          <span>DANI'S SECRET FORTUNE ♡</span>
+        </a>
 
-      <header className="nav">
-        <div className="logo">단이의 비밀 상담소</div>
-        <small>SECRET FORTUNE ✧</small>
+        <nav className="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm text-purple-200/90">
+          <a href="#top" className="hover:text-white transition">
+            홈
+          </a>
+          <a href="#form-section" className="hover:text-white transition">
+            운세상담
+          </a>
+          <a href="#info" className="hover:text-white transition">
+            이용안내
+          </a>
+          <a href="#faq" className="hover:text-white transition">
+            FAQ
+          </a>
+          <button
+            type="button"
+            className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-purple-500 via-fuchsia-500 to-amber-300/80 text-slate-950 font-bold text-xs shadow-md hover:brightness-110 transition cursor-pointer"
+          >
+            로그인
+          </button>
+        </nav>
       </header>
 
-      <section className="hero">
-        <div className="intro">A LITTLE MAGIC FOR YOUR LIFE</div>
-        <h1>오늘은 어떤 비밀이 궁금해?</h1>
-        <p className="subtitle">쉿, 단이와 너만 아는 운명의 이야기</p>
+      {/* 메인 컨테이너 */}
+      <main id="top" className="w-full max-w-[540px] px-4 pt-6 pb-12">
+        {/* 타이틀 영역 */}
+        <section className="text-center mb-4">
+          <div className="text-amber-300 text-xl mb-1">👑</div>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-purple-100 to-amber-200 drop-shadow-[0_0_18px_rgba(192,132,252,0.8)]">
+            ✦ 단이의 비밀 상담소 ✦
+          </h1>
+          <p className="mt-2 inline-block px-4 py-1 rounded-full text-xs sm:text-sm text-purple-100 bg-purple-950/70 border border-amber-300/40">
+            당신의 운명에 숨겨진 비밀을 알려줄게 ♡
+          </p>
+        </section>
 
-        <div className="scene">
-          <div className="moon" />
-          <div className="window left" />
-          <div className="window right" />
-          <div className="crystal left" />
-          <div className="crystal right" />
-          <div className="shelf" />
+        {/* 메인 일러스트 + 말풍선 */}
+        <section className="relative rounded-3xl overflow-hidden border border-purple-300/30 shadow-[0_0_40px_rgba(147,51,234,0.45)] bg-purple-950/50">
+          <img
+            src="/dani-hero.png"
+            alt="단이의 비밀 상담소 캐릭터와 강아지"
+            className="w-full h-auto object-cover block"
+          />
 
-          <span className="decoration d1">✦</span>
-          <span className="decoration d2">✧</span>
-          <span className="decoration d3">✧</span>
-          <span className="decoration d4">✦</span>
-          <span className="decoration d5">☾</span>
-          <span className="decoration d6">☆</span>
-
-          <div className="dani-wrap">
-            <div className="bubble">어서 와! 기다리고 있었어, 언니 ♡</div>
-            <img src={dani} alt="단이" className="dani" />
-            <div className="dani-label">D A N I</div>
+          {/* 말풍선 오버레이 */}
+          <div className="sm:absolute sm:top-8 sm:right-4 max-w-[230px] mx-auto my-3 sm:my-0 bg-white/95 text-purple-950 rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed font-medium shadow-xl border border-purple-200">
+            어라? 드디어 왔네, 언니 ♡
+            <br />
+            좋은 말만 해주진 않을 거야.
+            <br />
+            그래도 네 운명은 제대로 봐줄게!
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="section">
-        <div className="heading">
-          <small>YOUR SECRET DESTINY</small>
-          <h2>무엇을 알고 싶어?</h2>
-          <p>궁금한 운명을 선택해 봐. 단이가 살짝 알려줄게.</p>
-        </div>
-        <div className="cards">
-          {menus.map(([icon, title, desc]) => (
-            <div className="card" key={title}>
-              <div className="card-icon">{icon}</div>
-              <h3>{title}</h3>
-              <p>{desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+        {/* 운세 카테고리 4종 선택 */}
+        <section
+          aria-label="운세 종류 선택"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-5"
+        >
+          {CATEGORIES.map((cat) => {
+            const active = selectedCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`group rounded-2xl py-3 px-2 text-center transition cursor-pointer border ${
+                  active
+                    ? "bg-gradient-to-b from-purple-600/90 to-indigo-900/95 border-amber-300 shadow-[0_0_20px_rgba(251,191,36,0.4)] scale-[1.02]"
+                    : "bg-purple-950/65 border-purple-400/30 hover:border-purple-300/70"
+                }`}
+              >
+                <div className="text-xl mb-1">{cat.icon}</div>
+                <div className="text-sm font-bold text-white">{cat.title}</div>
+                <div className="text-[11px] text-purple-200/80 mt-0.5">
+                  {cat.sub}
+                </div>
+              </button>
+            );
+          })}
+        </section>
 
-      <section className="section">
-        <div className="heading">
-          <small>YOUR BIRTH STORY</small>
-          <h2>운명의 정보를 알려줘</h2>
-          <p>태어난 순간을 알려주면 상담을 준비할게.</p>
-        </div>
+        {/* 사주 입력 카드 */}
+        <section
+          id="form-section"
+          className="mt-6 rounded-3xl p-5 sm:p-6 bg-gradient-to-b from-purple-900/55 via-[#241047]/80 to-[#170930]/90 border border-amber-300/35 shadow-[0_0_35px_rgba(126,34,206,0.4)] backdrop-blur-md"
+        >
+          <div className="text-center mb-5">
+            <h2 className="text-lg sm:text-xl font-bold text-purple-50">
+              ✦ ✦ 운명의 정보를 알려줘 ✦ ✦
+            </h2>
+            <p className="text-xs text-purple-200/80 mt-1">
+              정확한 사주 분석을 위한 기본 정보야!
+            </p>
+          </div>
 
-        <div className="form-box">
-          <form onSubmit={(e) => {
-            e.preventDefault();
-            alert("운세 분석 기능은 다음 단계에서 연결할게!");
-          }}>
-            <label>생년월일</label>
-            <input
-              type="date"
-              required
-              value={birth}
-              onChange={(e) => setBirth(e.target.value)}
-            />
-            <label>태어난 시간</label>
-            <input
-              type="time"
-              value={time}
-              onChange={(e) => setTime(e.target.value)}
-            />
-            <label>성별</label>
-            <div className="gender">
-              {["여성", "남성"].map((item) => (
-                <button
-                  type="button"
-                  key={item}
-                  className={gender === item ? "active" : ""}
-                  onClick={() => setGender(item)}
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {/* 생년월일 & 태어난 시간 */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-purple-100 mb-1.5">
+                  📅 생년월일
+                </label>
+                <input
+                  type="date"
+                  value={birthDate}
+                  onChange={(e) => setBirthDate(e.target.value)}
+                  className="w-full rounded-xl px-3 py-2.5 text-sm bg-[#16092e]/90 text-purple-100 border border-purple-400/35 focus:outline-none focus:border-amber-300"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-purple-100 mb-1.5">
+                  🕒 태어난 시간
+                </label>
+                <select
+                  value={birthTime}
+                  onChange={(e) => setBirthTime(e.target.value)}
+                  className="w-full rounded-xl px-3 py-2.5 text-sm bg-[#16092e]/90 text-purple-100 border border-purple-400/35 focus:outline-none focus:border-amber-300"
                 >
-                  {item}
-                </button>
-              ))}
+                  <option value="">시간을 선택하세요</option>
+                  {TIME_OPTIONS.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
-            <button type="submit" className="submit">
-              ✧ 단이와 운명 상담 시작하기 ✧
-            </button>
-          </form>
-        </div>
-      </section>
 
-      <footer>✦ SECRET FORTUNE · DANI'S MYSTIC ROOM ✦</footer>
-    </main>
+            {/* 성별 & 달력 기준 */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div>
+                <span className="block text-xs font-semibold text-purple-100 mb-1.5">
+                  성별
+                </span>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setGender("female")}
+                    className={`py-2 rounded-full text-xs font-bold transition cursor-pointer border ${
+                      gender === "female"
+                        ? "bg-gradient-to-r from-fuchsia-500 to-purple-500 text-white border-amber-200 shadow-[0_0_12px_rgba(232,121,249,0.6)]"
+                        : "bg-[#190a34]/80 text-purple-200 border-purple-400/30"
+                    }`}
+                  >
+                    여성 ♀
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setGender("male")}
+                    className={`py-2 rounded-full text-xs font-bold transition cursor-pointer border ${
+                      gender === "male"
+                        ? "bg-gradient-to-r from-indigo-500 to-purple-500 text-white border-amber-200 shadow-[0_0_12px_rgba(129,140,248,0.6)]"
+                        : "bg-[#190a34]/80 text-purple-200 border-purple-400/30"
+                    }`}
+                  >
+                    남성 ♂
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <span className="block text-xs font-semibold text-purple-100 mb-1.5">
+                  달력 기준
+                </span>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setCalendarType("solar")}
+                    className={`py-2 rounded-full text-xs font-bold transition cursor-pointer border ${
+                      calendarType === "solar"
+                        ? "bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white border-amber-200 shadow-[0_0_12px_rgba(192,132,252,0.6)]"
+                        : "bg-[#190a34]/80 text-purple-200 border-purple-400/30"
+                    }`}
+                  >
+                    양력
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCalendarType("lunar")}
+                    className={`py-2 rounded-full text-xs font-bold transition cursor-pointer border ${
+                      calendarType === "lunar"
+                        ? "bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white border-amber-200 shadow-[0_0_12px_rgba(192,132,252,0.6)]"
+                        : "bg-[#190a34]/80 text-purple-200 border-purple-400/30"
+                    }`}
+                  >
+                    음력
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* 메인 CTA 버튼 */}
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full mt-3 py-3.5 px-4 rounded-full font-extrabold text-sm sm:text-base text-white bg-gradient-to-r from-purple-600 via-fuchsia-500 to-purple-600 border border-amber-300/80 shadow-[0_0_24px_rgba(217,70,239,0.65)] hover:brightness-110 active:scale-[0.99] transition cursor-pointer disabled:opacity-60"
+            >
+              {loading
+                ? "🔮 단이가 사주 명반 펼치는 중..."
+                : "🔮 단이에게 운명 물어보기 ✦"}
+            </button>
+
+            <p className="text-[11px] text-center text-purple-200/70 pt-1">
+              🔒 입력한 정보는 상담을 위한 정보로만 사용돼요
+            </p>
+          </form>
+
+          {/* 결과 출력 영역 */}
+          {result && (
+            <div className="mt-5 p-4 rounded-2xl bg-purple-950/90 border border-amber-300/40 text-xs sm:text-sm leading-relaxed text-purple-50">
+              {result}
+            </div>
+          )}
+        </section>
+      </main>
+
+      {/* 푸터 */}
+      <footer className="w-full py-6 px-4 text-center border-t border-purple-400/15 text-purple-200/70">
+        <div className="text-xs sm:text-sm font-semibold tracking-widest text-purple-100">
+          ✦ DANI'S SECRET FORTUNE ✦
+        </div>
+        <p className="text-xs mt-1">당신의 운명 속 숨겨진 이야기를 찾아서 ♡</p>
+        <p className="text-[11px] mt-2 text-purple-300/60">
+          © 2026 DANI'S SECRET FORTUNE. All rights reserved.
+        </p>
+      </footer>
+    </div>
   );
 }
