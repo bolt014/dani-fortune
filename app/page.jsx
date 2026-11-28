@@ -49,7 +49,6 @@ export default function DaniSecretFortunePage() {
     const genderLabel = gender === "female" ? "여성" : "남성";
     const calLabel = calendarType === "solar" ? "양력" : "음력";
 
-    // TODO: 나중에 만세력 계산 + AI API(/api/fortune) 연동으로 교체
     setTimeout(() => {
       setResult(
         `[${calLabel} ${birthDate} · ${birthTime || "시간 미상"} · ${genderLabel}] ` +
@@ -60,62 +59,44 @@ export default function DaniSecretFortunePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#120824] text-purple-50 flex flex-col items-center selection:bg-fuchsia-500 selection:text-white">
-      {/* 상단 네비게이션 바 */}
-      <header className="w-full max-w-5xl px-4 py-3 flex items-center justify-between border-b border-purple-400/20 bg-[#1a0b33]/80 backdrop-blur-md sticky top-0 z-20">
-        <a
-          href="#"
-          className="flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-wider text-purple-100"
-        >
+    <div style={styles.page}>
+      {/* 상단 네비게이션 */}
+      <header style={styles.header}>
+        <a href="#top" style={styles.logo}>
           <span>🌙</span>
           <span>DANI'S SECRET FORTUNE ♡</span>
         </a>
 
-        <nav className="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm text-purple-200/90">
-          <a href="#top" className="hover:text-white transition">
-            홈
-          </a>
-          <a href="#form-section" className="hover:text-white transition">
-            운세상담
-          </a>
-          <a href="#info" className="hover:text-white transition">
-            이용안내
-          </a>
-          <a href="#faq" className="hover:text-white transition">
-            FAQ
-          </a>
-          <button
-            type="button"
-            className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-purple-500 via-fuchsia-500 to-amber-300/80 text-slate-950 font-bold text-xs shadow-md hover:brightness-110 transition cursor-pointer"
-          >
+        <nav style={styles.nav}>
+          <a href="#top" style={styles.navLink}>홈</a>
+          <a href="#form-section" style={styles.navLink}>운세상담</a>
+          <a href="#info" style={styles.navLink}>이용안내</a>
+          <a href="#faq" style={styles.navLink}>FAQ</a>
+          <button type="button" style={styles.loginBtn}>
             로그인
           </button>
         </nav>
       </header>
 
-      {/* 메인 컨테이너 */}
-      <main id="top" className="w-full max-w-[540px] px-4 pt-6 pb-12">
-        {/* 타이틀 영역 */}
-        <section className="text-center mb-4">
-          <div className="text-amber-300 text-xl mb-1">👑</div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-purple-100 to-amber-200 drop-shadow-[0_0_18px_rgba(192,132,252,0.8)]">
-            ✦ 단이의 비밀 상담소 ✦
-          </h1>
-          <p className="mt-2 inline-block px-4 py-1 rounded-full text-xs sm:text-sm text-purple-100 bg-purple-950/70 border border-amber-300/40">
+      {/* 메인 영역 */}
+      <main id="top" style={styles.main}>
+        {/* 타이틀 */}
+        <section style={styles.titleSection}>
+          <div style={{ fontSize: "24px", marginBottom: "4px" }}>👑</div>
+          <h1 style={styles.mainTitle}>✦ 단이의 비밀 상담소 ✦</h1>
+          <div style={styles.subBadge}>
             당신의 운명에 숨겨진 비밀을 알려줄게 ♡
-          </p>
+          </div>
         </section>
 
-        {/* 메인 일러스트 + 말풍선 */}
-        <section className="relative rounded-3xl overflow-hidden border border-purple-300/30 shadow-[0_0_40px_rgba(147,51,234,0.45)] bg-purple-950/50">
+        {/* 캐릭터 이미지 + 말풍선 */}
+        <section style={styles.heroCard}>
           <img
             src="/dani-hero.png"
             alt="단이의 비밀 상담소 캐릭터와 강아지"
-            className="w-full h-auto object-cover block"
+            style={styles.heroImg}
           />
-
-          {/* 말풍선 오버레이 */}
-          <div className="sm:absolute sm:top-8 sm:right-4 max-w-[230px] mx-auto my-3 sm:my-0 bg-white/95 text-purple-950 rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed font-medium shadow-xl border border-purple-200">
+          <div style={styles.speechBubble}>
             어라? 드디어 왔네, 언니 ♡
             <br />
             좋은 말만 해주진 않을 거야.
@@ -124,11 +105,8 @@ export default function DaniSecretFortunePage() {
           </div>
         </section>
 
-        {/* 운세 카테고리 4종 선택 */}
-        <section
-          aria-label="운세 종류 선택"
-          className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-5"
-        >
+        {/* 운세 4종 선택 버튼 */}
+        <section style={styles.categoryGrid}>
           {CATEGORIES.map((cat) => {
             const active = selectedCategory === cat.id;
             return (
@@ -136,15 +114,18 @@ export default function DaniSecretFortunePage() {
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`group rounded-2xl py-3 px-2 text-center transition cursor-pointer border ${
-                  active
-                    ? "bg-gradient-to-b from-purple-600/90 to-indigo-900/95 border-amber-300 shadow-[0_0_20px_rgba(251,191,36,0.4)] scale-[1.02]"
-                    : "bg-purple-950/65 border-purple-400/30 hover:border-purple-300/70"
-                }`}
+                style={{
+                  ...styles.categoryCard,
+                  ...(active ? styles.categoryCardActive : {}),
+                }}
               >
-                <div className="text-xl mb-1">{cat.icon}</div>
-                <div className="text-sm font-bold text-white">{cat.title}</div>
-                <div className="text-[11px] text-purple-200/80 mt-0.5">
+                <div style={{ fontSize: "22px", marginBottom: "6px" }}>
+                  {cat.icon}
+                </div>
+                <div style={{ fontSize: "15px", fontWeight: "700", color: "#fff" }}>
+                  {cat.title}
+                </div>
+                <div style={{ fontSize: "11px", color: "#d8b4fe", marginTop: "3px" }}>
                   {cat.sub}
                 </div>
               </button>
@@ -152,43 +133,34 @@ export default function DaniSecretFortunePage() {
           })}
         </section>
 
-        {/* 사주 입력 카드 */}
-        <section
-          id="form-section"
-          className="mt-6 rounded-3xl p-5 sm:p-6 bg-gradient-to-b from-purple-900/55 via-[#241047]/80 to-[#170930]/90 border border-amber-300/35 shadow-[0_0_35px_rgba(126,34,206,0.4)] backdrop-blur-md"
-        >
-          <div className="text-center mb-5">
-            <h2 className="text-lg sm:text-xl font-bold text-purple-50">
-              ✦ ✦ 운명의 정보를 알려줘 ✦ ✦
-            </h2>
-            <p className="text-xs text-purple-200/80 mt-1">
+        {/* 사주 입력 폼 카드 */}
+        <section id="form-section" style={styles.formCard}>
+          <div style={{ textAlign: "center", marginBottom: "20px" }}>
+            <h2 style={styles.formTitle}>✦ ✦ 운명의 정보를 알려줘 ✦ ✦</h2>
+            <p style={{ fontSize: "12px", color: "#e9d5ff", margin: "6px 0 0" }}>
               정확한 사주 분석을 위한 기본 정보야!
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit}>
             {/* 생년월일 & 태어난 시간 */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div style={styles.twoColGrid}>
               <div>
-                <label className="block text-xs font-semibold text-purple-100 mb-1.5">
-                  📅 생년월일
-                </label>
+                <label style={styles.label}>📅 생년월일</label>
                 <input
                   type="date"
                   value={birthDate}
                   onChange={(e) => setBirthDate(e.target.value)}
-                  className="w-full rounded-xl px-3 py-2.5 text-sm bg-[#16092e]/90 text-purple-100 border border-purple-400/35 focus:outline-none focus:border-amber-300"
+                  style={styles.input}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-purple-100 mb-1.5">
-                  🕒 태어난 시간
-                </label>
+                <label style={styles.label}>🕒 태어난 시간</label>
                 <select
                   value={birthTime}
                   onChange={(e) => setBirthTime(e.target.value)}
-                  className="w-full rounded-xl px-3 py-2.5 text-sm bg-[#16092e]/90 text-purple-100 border border-purple-400/35 focus:outline-none focus:border-amber-300"
+                  style={styles.input}
                 >
                   <option value="">시간을 선택하세요</option>
                   {TIME_OPTIONS.map((t) => (
@@ -201,31 +173,27 @@ export default function DaniSecretFortunePage() {
             </div>
 
             {/* 성별 & 달력 기준 */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div style={{ ...styles.twoColGrid, marginTop: "14px" }}>
               <div>
-                <span className="block text-xs font-semibold text-purple-100 mb-1.5">
-                  성별
-                </span>
-                <div className="grid grid-cols-2 gap-2">
+                <span style={styles.label}>성별</span>
+                <div style={styles.toggleRow}>
                   <button
                     type="button"
                     onClick={() => setGender("female")}
-                    className={`py-2 rounded-full text-xs font-bold transition cursor-pointer border ${
-                      gender === "female"
-                        ? "bg-gradient-to-r from-fuchsia-500 to-purple-500 text-white border-amber-200 shadow-[0_0_12px_rgba(232,121,249,0.6)]"
-                        : "bg-[#190a34]/80 text-purple-200 border-purple-400/30"
-                    }`}
+                    style={{
+                      ...styles.pillBtn,
+                      ...(gender === "female" ? styles.pillBtnActive : {}),
+                    }}
                   >
                     여성 ♀
                   </button>
                   <button
                     type="button"
                     onClick={() => setGender("male")}
-                    className={`py-2 rounded-full text-xs font-bold transition cursor-pointer border ${
-                      gender === "male"
-                        ? "bg-gradient-to-r from-indigo-500 to-purple-500 text-white border-amber-200 shadow-[0_0_12px_rgba(129,140,248,0.6)]"
-                        : "bg-[#190a34]/80 text-purple-200 border-purple-400/30"
-                    }`}
+                    style={{
+                      ...styles.pillBtn,
+                      ...(gender === "male" ? styles.pillBtnActive : {}),
+                    }}
                   >
                     남성 ♂
                   </button>
@@ -233,29 +201,25 @@ export default function DaniSecretFortunePage() {
               </div>
 
               <div>
-                <span className="block text-xs font-semibold text-purple-100 mb-1.5">
-                  달력 기준
-                </span>
-                <div className="grid grid-cols-2 gap-2">
+                <span style={styles.label}>달력 기준</span>
+                <div style={styles.toggleRow}>
                   <button
                     type="button"
                     onClick={() => setCalendarType("solar")}
-                    className={`py-2 rounded-full text-xs font-bold transition cursor-pointer border ${
-                      calendarType === "solar"
-                        ? "bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white border-amber-200 shadow-[0_0_12px_rgba(192,132,252,0.6)]"
-                        : "bg-[#190a34]/80 text-purple-200 border-purple-400/30"
-                    }`}
+                    style={{
+                      ...styles.pillBtn,
+                      ...(calendarType === "solar" ? styles.pillBtnActive : {}),
+                    }}
                   >
                     양력
                   </button>
                   <button
                     type="button"
                     onClick={() => setCalendarType("lunar")}
-                    className={`py-2 rounded-full text-xs font-bold transition cursor-pointer border ${
-                      calendarType === "lunar"
-                        ? "bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white border-amber-200 shadow-[0_0_12px_rgba(192,132,252,0.6)]"
-                        : "bg-[#190a34]/80 text-purple-200 border-purple-400/30"
-                    }`}
+                    style={{
+                      ...styles.pillBtn,
+                      ...(calendarType === "lunar" ? styles.pillBtnActive : {}),
+                    }}
                   >
                     음력
                   </button>
@@ -263,41 +227,250 @@ export default function DaniSecretFortunePage() {
               </div>
             </div>
 
-            {/* 메인 CTA 버튼 */}
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full mt-3 py-3.5 px-4 rounded-full font-extrabold text-sm sm:text-base text-white bg-gradient-to-r from-purple-600 via-fuchsia-500 to-purple-600 border border-amber-300/80 shadow-[0_0_24px_rgba(217,70,239,0.65)] hover:brightness-110 active:scale-[0.99] transition cursor-pointer disabled:opacity-60"
-            >
+            {/* 제출 버튼 */}
+            <button type="submit" disabled={loading} style={styles.submitBtn}>
               {loading
                 ? "🔮 단이가 사주 명반 펼치는 중..."
                 : "🔮 단이에게 운명 물어보기 ✦"}
             </button>
 
-            <p className="text-[11px] text-center text-purple-200/70 pt-1">
+            <p style={styles.privacyNote}>
               🔒 입력한 정보는 상담을 위한 정보로만 사용돼요
             </p>
           </form>
 
-          {/* 결과 출력 영역 */}
-          {result && (
-            <div className="mt-5 p-4 rounded-2xl bg-purple-950/90 border border-amber-300/40 text-xs sm:text-sm leading-relaxed text-purple-50">
-              {result}
-            </div>
-          )}
+          {result && <div style={styles.resultBox}>{result}</div>}
         </section>
       </main>
 
       {/* 푸터 */}
-      <footer className="w-full py-6 px-4 text-center border-t border-purple-400/15 text-purple-200/70">
-        <div className="text-xs sm:text-sm font-semibold tracking-widest text-purple-100">
+      <footer style={styles.footer}>
+        <div style={{ fontWeight: "700", letterSpacing: "2px", color: "#f3e8ff" }}>
           ✦ DANI'S SECRET FORTUNE ✦
         </div>
-        <p className="text-xs mt-1">당신의 운명 속 숨겨진 이야기를 찾아서 ♡</p>
-        <p className="text-[11px] mt-2 text-purple-300/60">
+        <p style={{ margin: "6px 0", fontSize: "12px" }}>
+          당신의 운명 속 숨겨진 이야기를 찾아서 ♡
+        </p>
+        <p style={{ margin: 0, fontSize: "11px", opacity: 0.7 }}>
           © 2026 DANI'S SECRET FORTUNE. All rights reserved.
         </p>
       </footer>
     </div>
   );
 }
+
+const styles = {
+  page: {
+    minHeight: "100vh",
+    background:
+      "radial-gradient(circle at top, #3b1464 0%, #1d0a38 45%, #0e041d 100%)",
+    color: "#f5f3ff",
+    fontFamily: "'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif",
+    margin: 0,
+  },
+  header: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: "12px 20px",
+    borderBottom: "1px solid rgba(216, 180, 254, 0.2)",
+    backgroundColor: "rgba(22, 8, 44, 0.85)",
+    position: "sticky",
+    top: 0,
+    zIndex: 20,
+    flexWrap: "wrap",
+    gap: "10px",
+  },
+  logo: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    color: "#f3e8ff",
+    textDecoration: "none",
+    fontWeight: "700",
+    fontSize: "14px",
+    letterSpacing: "1px",
+  },
+  nav: {
+    display: "flex",
+    alignItems: "center",
+    gap: "14px",
+    fontSize: "13px",
+  },
+  navLink: {
+    color: "#e9d5ff",
+    textDecoration: "none",
+  },
+  loginBtn: {
+    padding: "6px 14px",
+    borderRadius: "999px",
+    border: "1px solid #fde68a",
+    background: "linear-gradient(90deg, #a855f7, #ec4899)",
+    color: "#fff",
+    fontWeight: "700",
+    fontSize: "12px",
+    cursor: "pointer",
+  },
+  main: {
+    maxWidth: "520px",
+    margin: "0 auto",
+    padding: "24px 16px 48px",
+  },
+  titleSection: {
+    textAlign: "center",
+    marginBottom: "18px",
+  },
+  mainTitle: {
+    fontSize: "30px",
+    fontWeight: "900",
+    margin: "0",
+    color: "#ffffff",
+    textShadow: "0 0 18px rgba(192, 132, 252, 0.9)",
+  },
+  subBadge: {
+    display: "inline-block",
+    marginTop: "10px",
+    padding: "6px 16px",
+    borderRadius: "999px",
+    backgroundColor: "rgba(46, 16, 101, 0.8)",
+    border: "1px solid rgba(253, 224, 71, 0.5)",
+    fontSize: "13px",
+    color: "#f3e8ff",
+  },
+  heroCard: {
+    position: "relative",
+    borderRadius: "24px",
+    overflow: "hidden",
+    border: "1px solid rgba(216, 180, 254, 0.35)",
+    boxShadow: "0 0 35px rgba(147, 51, 234, 0.45)",
+    backgroundColor: "#240d46",
+  },
+  heroImg: {
+    width: "100%",
+    display: "block",
+  },
+  speechBubble: {
+    backgroundColor: "rgba(255, 255, 255, 0.95)",
+    color: "#2e1065",
+    padding: "12px 16px",
+    fontSize: "13px",
+    lineHeight: "1.5",
+    fontWeight: "600",
+    textAlign: "center",
+    borderTop: "1px solid #e9d5ff",
+  },
+  categoryGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(4, 1fr)",
+    gap: "8px",
+    marginTop: "18px",
+  },
+  categoryCard: {
+    backgroundColor: "rgba(46, 16, 101, 0.75)",
+    border: "1px solid rgba(192, 132, 252, 0.35)",
+    borderRadius: "16px",
+    padding: "12px 6px",
+    textAlign: "center",
+    cursor: "pointer",
+  },
+  categoryCardActive: {
+    background: "linear-gradient(180deg, #7e22ce 0%, #3b0764 100%)",
+    border: "1.5px solid #fde047",
+    boxShadow: "0 0 18px rgba(253, 224, 71, 0.4)",
+  },
+  formCard: {
+    marginTop: "20px",
+    padding: "24px 20px",
+    borderRadius: "24px",
+    background:
+      "linear-gradient(180deg, rgba(88, 28, 135, 0.55) 0%, rgba(30, 10, 60, 0.9) 100%)",
+    border: "1px solid rgba(253, 224, 71, 0.4)",
+    boxShadow: "0 0 30px rgba(126, 34, 206, 0.4)",
+  },
+  formTitle: {
+    fontSize: "19px",
+    fontWeight: "800",
+    margin: 0,
+    color: "#fff",
+  },
+  twoColGrid: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "12px",
+  },
+  label: {
+    display: "block",
+    fontSize: "12px",
+    fontWeight: "700",
+    color: "#f3e8ff",
+    marginBottom: "6px",
+  },
+  input: {
+    width: "100%",
+    boxSizing: "border-box",
+    padding: "10px 12px",
+    borderRadius: "12px",
+    border: "1px solid rgba(192, 132, 252, 0.4)",
+    backgroundColor: "#170730",
+    color: "#f3e8ff",
+    fontSize: "13px",
+  },
+  toggleRow: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "6px",
+  },
+  pillBtn: {
+    padding: "9px 0",
+    borderRadius: "999px",
+    border: "1px solid rgba(192, 132, 252, 0.35)",
+    backgroundColor: "#190836",
+    color: "#d8b4fe",
+    fontSize: "12px",
+    fontWeight: "700",
+    cursor: "pointer",
+  },
+  pillBtnActive: {
+    background: "linear-gradient(90deg, #9333ea, #d946ef)",
+    color: "#ffffff",
+    border: "1px solid #fef08a",
+    boxShadow: "0 0 12px rgba(217, 70, 239, 0.6)",
+  },
+  submitBtn: {
+    width: "100%",
+    marginTop: "18px",
+    padding: "14px",
+    borderRadius: "999px",
+    border: "1px solid #fde047",
+    background: "linear-gradient(90deg, #7e22ce, #d946ef, #7e22ce)",
+    color: "#ffffff",
+    fontSize: "15px",
+    fontWeight: "800",
+    cursor: "pointer",
+    boxShadow: "0 0 22px rgba(217, 70, 239, 0.65)",
+  },
+  privacyNote: {
+    fontSize: "11px",
+    textAlign: "center",
+    color: "#d8b4fe",
+    marginTop: "10px",
+    marginBottom: 0,
+  },
+  resultBox: {
+    marginTop: "16px",
+    padding: "14px",
+    borderRadius: "16px",
+    backgroundColor: "rgba(23, 7, 48, 0.9)",
+    border: "1px solid rgba(253, 224, 71, 0.45)",
+    fontSize: "13px",
+    lineHeight: "1.6",
+    color: "#faf5ff",
+  },
+  footer: {
+    textAlign: "center",
+    padding: "24px 16px",
+    borderTop: "1px solid rgba(216, 180, 254, 0.15)",
+    color: "#d8b4fe",
+    fontSize: "13px",
+  },
+};
