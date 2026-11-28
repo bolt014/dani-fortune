@@ -39,12 +39,8 @@ export default function Home() {
   const choiceStyle = (selected) => ({
     position: "absolute",
     borderRadius: "30px",
-    border: selected
-      ? "2px solid #ffe6ff"
-      : "2px solid transparent",
-    boxShadow: selected
-      ? "0 0 13px #f2b5ff"
-      : "none",
+    border: selected ? "2px solid #ffe6ff" : "2px solid transparent",
+    boxShadow: selected ? "0 0 13px #f2b5ff" : "none",
     pointerEvents: "none",
     inset: 0
   });
@@ -56,7 +52,7 @@ export default function Home() {
     }
 
     setMessage(
-      `입력 완료! ${birthDate} / ${gender} / ${calendar} / ${category} 상담을 준비할게!`
+      `입력 완료! ${birthDate} / ${birthTime || "시간 모름"} / ${gender} / ${calendar} / ${category} 상담을 준비할게!`
     );
   }
 
@@ -76,7 +72,6 @@ export default function Home() {
         lineHeight: 0
       }}>
 
-        {/* 원본 사진 그대로 */}
         <img
           src="/dani-bg.webp"
           alt="단이의 비밀 상담소"
@@ -87,7 +82,7 @@ export default function Home() {
           }}
         />
 
-        {/* 운세 카드 4개 */}
+        {/* 운세 카드 */}
         {[
           { name: "연애운", left: "9.5%" },
           { name: "금전운", left: "30.3%" },
@@ -119,16 +114,19 @@ export default function Home() {
           width: "32%",
           height: "3.7%"
         }}>
-          <span style={{
-            position: "absolute",
-            left: "12%",
-            top: "25%",
-            fontSize: "clamp(8px, 1.7vw, 13px)",
-            color: "#54356e",
-            lineHeight: 1
-          }}>
-            {birthDate || "날짜를 선택하세요"}
-          </span>
+          {birthDate && (
+            <span style={{
+              position: "absolute",
+              left: "12%",
+              top: "25%",
+              fontSize: "clamp(8px, 1.7vw, 13px)",
+              color: "#54356e",
+              lineHeight: 1
+            }}>
+              {birthDate}
+            </span>
+          )}
+
           <input
             type="date"
             aria-label="생년월일"
@@ -146,16 +144,19 @@ export default function Home() {
           width: "32%",
           height: "3.7%"
         }}>
-          <span style={{
-            position: "absolute",
-            left: "12%",
-            top: "25%",
-            fontSize: "clamp(8px, 1.7vw, 13px)",
-            color: "#54356e",
-            lineHeight: 1
-          }}>
-            {birthTime || "시간을 선택하세요"}
-          </span>
+          {birthTime && (
+            <span style={{
+              position: "absolute",
+              left: "12%",
+              top: "25%",
+              fontSize: "clamp(8px, 1.7vw, 13px)",
+              color: "#54356e",
+              lineHeight: 1
+            }}>
+              {birthTime}
+            </span>
+          )}
+
           <select
             aria-label="태어난 시간"
             value={birthTime}
@@ -169,7 +170,7 @@ export default function Home() {
           </select>
         </div>
 
-        {/* 성별 선택 */}
+        {/* 성별 */}
         {[
           { name: "여성", left: "16.5%" },
           { name: "남성", left: "33.8%" }
@@ -234,7 +235,7 @@ export default function Home() {
           }}
         />
 
-        {/* 선택 결과 안내 */}
+        {/* 안내 메시지 */}
         {message && (
           <div
             role="status"
