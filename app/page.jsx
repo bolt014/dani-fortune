@@ -18,7 +18,13 @@ export default function Home() {
       <img
         src="https://raw.githubusercontent.com/bolt014/dani-fortune/main/%EB%8B%A8%EC%9D%B4.webp"
         alt="단이 캐릭터"
-        style={{ width: "280px", maxWidth: "85%" }}
+        style={{
+  width: "420px",
+  maxWidth: "90%",
+  height: "auto",
+  objectFit: "contain",
+  filter: "drop-shadow(0 12px 20px rgba(120, 80, 160, 0.2))"
+}}
       />
 
       <p>언니, 오빠! 오늘은 어떤 비밀이 궁금해?</p>
