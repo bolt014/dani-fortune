@@ -1,476 +1,471 @@
+
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 
-const CATEGORIES = [
-  { id: "love", title: "연애운", sub: "사랑의 흐름", icon: "💜" },
-  { id: "money", title: "금전운", sub: "재물의 기운", icon: "🪙" },
-  { id: "career", title: "직업운", sub: "일과 성공", icon: "✦" },
-  { id: "match", title: "궁합", sub: "두 사람의 인연", icon: "☯" },
+const DANI_IMAGE =
+  "https://raw.githubusercontent.com/bolt014/dani-fortune/main/%EB%8B%A8%EC%9D%B4.webp";
+
+const menus = [
+  { icon: "♡", name: "연애운", desc: "사랑은 언제 어디에?" },
+  { icon: "▤", name: "금전운", desc: "돈이 들어올까?" },
+  { icon: "☾", name: "종합운", desc: "앞으로의 운명은?" },
+  { icon: "✧", name: "궁합", desc: "우리 잘 맞을까?" },
+  { icon: "❀", name: "직업운", desc: "어떤 길이 좋을까?" },
+  { icon: "♧", name: "인간관계", desc: "주변 사람들의 속마음" },
 ];
 
-const TIME_OPTIONS = [
-  "모름 (시간 미상)",
-  "자시 (23:30 ~ 01:29)",
-  "축시 (01:30 ~ 03:29)",
-  "인시 (03:30 ~ 05:29)",
-  "묘시 (05:30 ~ 07:29)",
-  "진시 (07:30 ~ 09:29)",
-  "사시 (09:30 ~ 11:29)",
-  "오시 (11:30 ~ 13:29)",
-  "미시 (13:30 ~ 15:29)",
-  "신시 (15:30 ~ 17:29)",
-  "유시 (17:30 ~ 19:29)",
-  "술시 (19:30 ~ 21:29)",
-  "해시 (21:30 ~ 23:29)",
-];
+export default function Home() {
+  const [category, setCategory] = useState("종합운");
+  const [birth, setBirth] = useState("");
+  const [time, setTime] = useState("");
+  const [gender, setGender] = useState("여성");
+  const [message, setMessage] = useState("");
 
-export default function DaniSecretFortunePage() {
-  const [selectedCategory, setSelectedCategory] = useState("love");
-  const [birthDate, setBirthDate] = useState("");
-  const [birthTime, setBirthTime] = useState("");
-  const [gender, setGender] = useState("female");
-  const [calendarType, setCalendarType] = useState("solar");
-  const [result, setResult] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!birthDate) {
-      alert("생년월일을 선택해 줘, 언니!");
+  function startConsultation() {
+    if (!birth) {
+      setMessage("언니, 생년월일부터 알려줘야지! ♡");
       return;
     }
 
-    setLoading(true);
-    setResult("");
-
-    const catLabel =
-      CATEGORIES.find((c) => c.id === selectedCategory)?.title || "종합운";
-    const genderLabel = gender === "female" ? "여성" : "남성";
-    const calLabel = calendarType === "solar" ? "양력" : "음력";
-
-    setTimeout(() => {
-      setResult(
-        `[${calLabel} ${birthDate} · ${birthTime || "시간 미상"} · ${genderLabel}] ` +
-          `단이가 본 '${catLabel}' 미리보기야! 나중에 AI 풀이 API를 연결하면 여기에 진짜 상세 운세가 뜨게 만들 수 있어.`
-      );
-      setLoading(false);
-    }, 600);
-  };
+    setMessage(
+      "좋아! 단이가 상담을 준비할게. 실제 사주 분석 기능은 다음 단계에서 연결할 거야."
+    );
+  }
 
   return (
-    <div style={styles.page}>
-      {/* 상단 네비게이션 */}
-      <header style={styles.header}>
-        <a href="#top" style={styles.logo}>
-          <span>🌙</span>
-          <span>DANI'S SECRET FORTUNE ♡</span>
-        </a>
+    <main className="dani-page">
+      <style jsx global>{`
+        * {
+          box-sizing: border-box;
+        }
 
-        <nav style={styles.nav}>
-          <a href="#top" style={styles.navLink}>홈</a>
-          <a href="#form-section" style={styles.navLink}>운세상담</a>
-          <a href="#info" style={styles.navLink}>이용안내</a>
-          <a href="#faq" style={styles.navLink}>FAQ</a>
-          <button type="button" style={styles.loginBtn}>
-            로그인
-          </button>
-        </nav>
-      </header>
+        body {
+          margin: 0;
+          background: #170d2b;
+          font-family: Arial, "Malgun Gothic", sans-serif;
+        }
 
-      {/* 메인 영역 */}
-      <main id="top" style={styles.main}>
-        {/* 타이틀 */}
-        <section style={styles.titleSection}>
-          <div style={{ fontSize: "24px", marginBottom: "4px" }}>👑</div>
-          <h1 style={styles.mainTitle}>✦ 단이의 비밀 상담소 ✦</h1>
-          <div style={styles.subBadge}>
-            당신의 운명에 숨겨진 비밀을 알려줄게 ♡
-          </div>
-        </section>
+        button,
+        input {
+          font: inherit;
+        }
 
-        {/* 캐릭터 이미지 + 말풍선 */}
-        <section style={styles.heroCard}>
-          <img
-            src="/dani-hero.png"
-            alt="단이의 비밀 상담소 캐릭터와 강아지"
-            style={styles.heroImg}
-          />
-          <div style={styles.speechBubble}>
-            어라? 드디어 왔네, 언니 ♡
-            <br />
-            좋은 말만 해주진 않을 거야.
-            <br />
-            그래도 네 운명은 제대로 봐줄게!
-          </div>
-        </section>
+        .dani-page {
+          min-height: 100vh;
+          overflow: hidden;
+          color: #fff;
+          background:
+            radial-gradient(ellipse at 50% 25%, #8753b9 0%, transparent 42%),
+            radial-gradient(ellipse at 10% 80%, #67428e 0%, transparent 35%),
+            linear-gradient(180deg, #25113f, #4b286c 55%, #211333);
+          position: relative;
+        }
 
-        {/* 운세 4종 선택 버튼 */}
-        <section style={styles.categoryGrid}>
-          {CATEGORIES.map((cat) => {
-            const active = selectedCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSelectedCategory(cat.id)}
-                style={{
-                  ...styles.categoryCard,
-                  ...(active ? styles.categoryCardActive : {}),
-                }}
-              >
-                <div style={{ fontSize: "22px", marginBottom: "6px" }}>
-                  {cat.icon}
-                </div>
-                <div style={{ fontSize: "15px", fontWeight: "700", color: "#fff" }}>
-                  {cat.title}
-                </div>
-                <div style={{ fontSize: "11px", color: "#d8b4fe", marginTop: "3px" }}>
-                  {cat.sub}
-                </div>
-              </button>
-            );
-          })}
-        </section>
+        .dani-page::before {
+          content: "✦  ·  ✧    ⋆     ✧   ·   ✦     ⋆";
+          position: absolute;
+          inset: 100px 0 0;
+          color: #f4d9ff;
+          opacity: .35;
+          font-size: 25px;
+          letter-spacing: 35px;
+          line-height: 110px;
+          pointer-events: none;
+          text-align: center;
+        }
 
-        {/* 사주 입력 폼 카드 */}
-        <section id="form-section" style={styles.formCard}>
-          <div style={{ textAlign: "center", marginBottom: "20px" }}>
-            <h2 style={styles.formTitle}>✦ ✦ 운명의 정보를 알려줘 ✦ ✦</h2>
-            <p style={{ fontSize: "12px", color: "#e9d5ff", margin: "6px 0 0" }}>
-              정확한 사주 분석을 위한 기본 정보야!
+        .container {
+          width: min(1180px, 92%);
+          margin: auto;
+          position: relative;
+          z-index: 1;
+        }
+
+        .navbar {
+          height: 78px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          border-bottom: 1px solid #ffffff30;
+        }
+
+        .brand {
+          font-family: Georgia, serif;
+          font-size: 29px;
+          letter-spacing: 4px;
+          color: #f4d7ff;
+          text-shadow: 0 0 18px #e8aaff;
+        }
+
+        .nav-links {
+          display: flex;
+          gap: 38px;
+          align-items: center;
+          color: #f4e8ff;
+          font-size: 15px;
+        }
+
+        .login {
+          border: 1px solid #f0d4ff;
+          padding: 10px 22px;
+          border-radius: 30px;
+          color: white;
+          background: #ffffff10;
+        }
+
+        .hero {
+          min-height: 520px;
+          display: grid;
+          grid-template-columns: 1fr 1.55fr 1fr;
+          align-items: center;
+          gap: 15px;
+          padding-top: 25px;
+        }
+
+        .hero-copy h1 {
+          font-size: clamp(32px, 4vw, 53px);
+          line-height: 1.3;
+          color: #ffe9ff;
+          text-shadow: 0 0 22px #e8a6ff;
+          margin: 0 0 18px;
+        }
+
+        .hero-copy p {
+          color: #f1dfff;
+          line-height: 1.9;
+          font-size: 16px;
+        }
+
+        .main-button {
+          display: inline-block;
+          margin-top: 20px;
+          padding: 16px 25px;
+          border-radius: 40px;
+          border: 2px solid #e8baff;
+          color: #65318c;
+          font-weight: bold;
+          background: linear-gradient(120deg, #fff5ff, #dcb3ff);
+          box-shadow: 0 0 25px #e6aaff99;
+          cursor: pointer;
+        }
+
+        .character-area {
+          position: relative;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-width: 0;
+        }
+
+        .character-glow {
+          position: absolute;
+          width: 95%;
+          aspect-ratio: 1;
+          border-radius: 50%;
+          background: #d8a4ff55;
+          filter: blur(65px);
+        }
+
+        .character {
+          position: relative;
+          width: 100%;
+          max-width: 490px;
+          height: 470px;
+          object-fit: contain;
+          filter: drop-shadow(0 0 25px #e6b5ff88);
+        }
+
+        .speech {
+          align-self: center;
+          padding: 24px 18px;
+          border: 1px solid #f0caff;
+          border-radius: 50%;
+          background: #fff1ffdd;
+          color: #713b98;
+          text-align: center;
+          line-height: 1.8;
+          font-weight: bold;
+          box-shadow: 0 0 25px #dbaaff66;
+          transform: rotate(5deg);
+        }
+
+        .fortune-grid {
+          display: grid;
+          grid-template-columns: repeat(6, 1fr);
+          gap: 13px;
+          margin: 10px 0 35px;
+        }
+
+        .fortune-card {
+          min-height: 132px;
+          padding: 17px 8px;
+          border-radius: 19px;
+          border: 1px solid #e7baff;
+          background: linear-gradient(145deg, #fff0ff, #d9b5f5);
+          color: #65368b;
+          cursor: pointer;
+          box-shadow: 0 0 16px #e9baff66;
+          transition: .2s;
+        }
+
+        .fortune-card:hover,
+        .fortune-card.selected {
+          transform: translateY(-5px);
+          background: linear-gradient(145deg, #ffffff, #c995f3);
+          box-shadow: 0 0 28px #f1caff;
+        }
+
+        .fortune-icon {
+          display: block;
+          font-size: 30px;
+          margin-bottom: 8px;
+        }
+
+        .fortune-card strong {
+          display: block;
+          font-size: 16px;
+          margin-bottom: 7px;
+        }
+
+        .fortune-card small {
+          font-size: 12px;
+        }
+
+        .form-area {
+          max-width: 720px;
+          margin: 35px auto 80px;
+          padding: 30px 40px;
+          border: 2px solid #f0caff;
+          border-radius: 30px;
+          background: linear-gradient(145deg, #fff0ffed, #e2c4f8ed);
+          color: #66378b;
+          box-shadow: 0 0 40px #d99bff66;
+          text-align: center;
+        }
+
+        .form-area h2 {
+          font-size: 26px;
+          margin: 0 0 10px;
+        }
+
+        .form-area > p {
+          font-size: 14px;
+          margin-bottom: 22px;
+        }
+
+        .form-area input {
+          width: 100%;
+          padding: 15px 18px;
+          margin: 7px 0;
+          border-radius: 30px;
+          border: 1px solid #d2a5ed;
+          background: #fffaff;
+          color: #67358e;
+          outline: none;
+        }
+
+        .gender-row {
+          display: flex;
+          gap: 12px;
+          margin-top: 12px;
+        }
+
+        .gender-row button {
+          flex: 1;
+          padding: 14px;
+          border-radius: 30px;
+          border: 1px solid #c99ae8;
+          background: #fffaff;
+          color: #75469a;
+          cursor: pointer;
+        }
+
+        .gender-row button.active {
+          color: white;
+          background: linear-gradient(90deg, #c57ce9, #8b4ac2);
+        }
+
+        .submit-button {
+          width: 75%;
+          margin-top: 22px;
+          padding: 16px;
+          border: 0;
+          border-radius: 35px;
+          background: linear-gradient(90deg, #dba7ff, #8e43c5);
+          color: white;
+          font-weight: bold;
+          font-size: 16px;
+          box-shadow: 0 0 20px #9f55d988;
+          cursor: pointer;
+        }
+
+        .result-message {
+          margin-top: 18px;
+          color: #713b98;
+          font-weight: bold;
+          line-height: 1.7;
+        }
+
+        .footer {
+          padding: 25px;
+          text-align: center;
+          color: #d9b8ef;
+          font-size: 12px;
+          letter-spacing: 3px;
+        }
+
+        @media (max-width: 750px) {
+          .nav-links {
+            display: none;
+          }
+
+          .hero {
+            grid-template-columns: 1fr;
+            text-align: center;
+            padding-top: 40px;
+          }
+
+          .character {
+            height: auto;
+            max-height: 420px;
+          }
+
+          .speech {
+            max-width: 230px;
+            margin: 0 auto 20px;
+          }
+
+          .fortune-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+
+          .form-area {
+            padding: 25px 18px;
+          }
+
+          .submit-button {
+            width: 100%;
+          }
+        }
+      `}</style>
+
+      <div className="container">
+        <header className="navbar">
+          <div className="brand">☾ DANI ✧</div>
+
+          <nav className="nav-links">
+            <span>홈</span>
+            <span>운세상담</span>
+            <span>이용안내</span>
+            <span>FAQ</span>
+          </nav>
+
+          <button className="login">☆ 로그인</button>
+        </header>
+
+        <section className="hero">
+          <div className="hero-copy">
+            <h1>
+              단이의
+              <br />
+              운명 상담소
+            </h1>
+            <p>
+              지금, 당신의 운명을
+              <br />
+              단이와 함께해요 ♡
             </p>
-          </div>
-
-          <form onSubmit={handleSubmit}>
-            {/* 생년월일 & 태어난 시간 */}
-            <div style={styles.twoColGrid}>
-              <div>
-                <label style={styles.label}>📅 생년월일</label>
-                <input
-                  type="date"
-                  value={birthDate}
-                  onChange={(e) => setBirthDate(e.target.value)}
-                  style={styles.input}
-                />
-              </div>
-
-              <div>
-                <label style={styles.label}>🕒 태어난 시간</label>
-                <select
-                  value={birthTime}
-                  onChange={(e) => setBirthTime(e.target.value)}
-                  style={styles.input}
-                >
-                  <option value="">시간을 선택하세요</option>
-                  {TIME_OPTIONS.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {/* 성별 & 달력 기준 */}
-            <div style={{ ...styles.twoColGrid, marginTop: "14px" }}>
-              <div>
-                <span style={styles.label}>성별</span>
-                <div style={styles.toggleRow}>
-                  <button
-                    type="button"
-                    onClick={() => setGender("female")}
-                    style={{
-                      ...styles.pillBtn,
-                      ...(gender === "female" ? styles.pillBtnActive : {}),
-                    }}
-                  >
-                    여성 ♀
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setGender("male")}
-                    style={{
-                      ...styles.pillBtn,
-                      ...(gender === "male" ? styles.pillBtnActive : {}),
-                    }}
-                  >
-                    남성 ♂
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <span style={styles.label}>달력 기준</span>
-                <div style={styles.toggleRow}>
-                  <button
-                    type="button"
-                    onClick={() => setCalendarType("solar")}
-                    style={{
-                      ...styles.pillBtn,
-                      ...(calendarType === "solar" ? styles.pillBtnActive : {}),
-                    }}
-                  >
-                    양력
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setCalendarType("lunar")}
-                    style={{
-                      ...styles.pillBtn,
-                      ...(calendarType === "lunar" ? styles.pillBtnActive : {}),
-                    }}
-                  >
-                    음력
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* 제출 버튼 */}
-            <button type="submit" disabled={loading} style={styles.submitBtn}>
-              {loading
-                ? "🔮 단이가 사주 명반 펼치는 중..."
-                : "🔮 단이에게 운명 물어보기 ✦"}
+            <button
+              className="main-button"
+              onClick={() =>
+                document
+                  .getElementById("consultation")
+                  .scrollIntoView({ behavior: "smooth" })
+              }
+            >
+              ✦ 지금 바로 상담 시작하기 ›
             </button>
+          </div>
 
-            <p style={styles.privacyNote}>
-              🔒 입력한 정보는 상담을 위한 정보로만 사용돼요
-            </p>
-          </form>
+          <div className="character-area">
+            <div className="character-glow" />
+            <img
+              className="character"
+              src={DANI_IMAGE}
+              alt="단이 원본 캐릭터"
+            />
+          </div>
 
-          {result && <div style={styles.resultBox}>{result}</div>}
+          <div className="speech">
+            안녕! ♡
+            <br />
+            난 단이야!
+            <br />
+            궁금한 게 있어?
+            <br />
+            언제든지 물어봐!
+          </div>
         </section>
-      </main>
 
-      {/* 푸터 */}
-      <footer style={styles.footer}>
-        <div style={{ fontWeight: "700", letterSpacing: "2px", color: "#f3e8ff" }}>
-          ✦ DANI'S SECRET FORTUNE ✦
-        </div>
-        <p style={{ margin: "6px 0", fontSize: "12px" }}>
-          당신의 운명 속 숨겨진 이야기를 찾아서 ♡
-        </p>
-        <p style={{ margin: 0, fontSize: "11px", opacity: 0.7 }}>
-          © 2026 DANI'S SECRET FORTUNE. All rights reserved.
-        </p>
-      </footer>
-    </div>
+        <section className="fortune-grid">
+          {menus.map((item) => (
+            <button
+              key={item.name}
+              className={`fortune-card ${
+                category === item.name ? "selected" : ""
+              }`}
+              onClick={() => setCategory(item.name)}
+            >
+              <span className="fortune-icon">{item.icon}</span>
+              <strong>{item.name}</strong>
+              <small>{item.desc}</small>
+            </button>
+          ))}
+        </section>
+
+        <section className="form-area" id="consultation">
+          <h2>✧ 운명의 정보를 알려주세요 ✧</h2>
+          <p>정확한 사주로 더 자세한 상담을 받을 수 있어요!</p>
+
+          <input
+            type="date"
+            value={birth}
+            onChange={(e) => setBirth(e.target.value)}
+            aria-label="생년월일"
+          />
+
+          <input
+            type="time"
+            value={time}
+            onChange={(e) => setTime(e.target.value)}
+            aria-label="태어난 시간"
+          />
+
+          <div className="gender-row">
+            {["여성", "남성"].map((item) => (
+              <button
+                key={item}
+                className={gender === item ? "active" : ""}
+                onClick={() => setGender(item)}
+              >
+                {item === "여성" ? "♀ " : "♂ "}
+                {item}
+              </button>
+            ))}
+          </div>
+
+          <button className="submit-button" onClick={startConsultation}>
+            ✧ 단이와 운명 상담 시작하기 ✧
+          </button>
+
+          {message && <div className="result-message">{message}</div>}
+        </section>
+
+        <footer className="footer">
+          DANI'S SECRET FORTUNE · YOUR LITTLE DESTINY
+        </footer>
+      </div>
+    </main>
   );
 }
-
-const styles = {
-  page: {
-    minHeight: "100vh",
-    background:
-      "radial-gradient(circle at top, #3b1464 0%, #1d0a38 45%, #0e041d 100%)",
-    color: "#f5f3ff",
-    fontFamily: "'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif",
-    margin: 0,
-  },
-  header: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    padding: "12px 20px",
-    borderBottom: "1px solid rgba(216, 180, 254, 0.2)",
-    backgroundColor: "rgba(22, 8, 44, 0.85)",
-    position: "sticky",
-    top: 0,
-    zIndex: 20,
-    flexWrap: "wrap",
-    gap: "10px",
-  },
-  logo: {
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
-    color: "#f3e8ff",
-    textDecoration: "none",
-    fontWeight: "700",
-    fontSize: "14px",
-    letterSpacing: "1px",
-  },
-  nav: {
-    display: "flex",
-    alignItems: "center",
-    gap: "14px",
-    fontSize: "13px",
-  },
-  navLink: {
-    color: "#e9d5ff",
-    textDecoration: "none",
-  },
-  loginBtn: {
-    padding: "6px 14px",
-    borderRadius: "999px",
-    border: "1px solid #fde68a",
-    background: "linear-gradient(90deg, #a855f7, #ec4899)",
-    color: "#fff",
-    fontWeight: "700",
-    fontSize: "12px",
-    cursor: "pointer",
-  },
-  main: {
-    maxWidth: "520px",
-    margin: "0 auto",
-    padding: "24px 16px 48px",
-  },
-  titleSection: {
-    textAlign: "center",
-    marginBottom: "18px",
-  },
-  mainTitle: {
-    fontSize: "30px",
-    fontWeight: "900",
-    margin: "0",
-    color: "#ffffff",
-    textShadow: "0 0 18px rgba(192, 132, 252, 0.9)",
-  },
-  subBadge: {
-    display: "inline-block",
-    marginTop: "10px",
-    padding: "6px 16px",
-    borderRadius: "999px",
-    backgroundColor: "rgba(46, 16, 101, 0.8)",
-    border: "1px solid rgba(253, 224, 71, 0.5)",
-    fontSize: "13px",
-    color: "#f3e8ff",
-  },
-  heroCard: {
-    position: "relative",
-    borderRadius: "24px",
-    overflow: "hidden",
-    border: "1px solid rgba(216, 180, 254, 0.35)",
-    boxShadow: "0 0 35px rgba(147, 51, 234, 0.45)",
-    backgroundColor: "#240d46",
-  },
-  heroImg: {
-    width: "100%",
-    display: "block",
-  },
-  speechBubble: {
-    backgroundColor: "rgba(255, 255, 255, 0.95)",
-    color: "#2e1065",
-    padding: "12px 16px",
-    fontSize: "13px",
-    lineHeight: "1.5",
-    fontWeight: "600",
-    textAlign: "center",
-    borderTop: "1px solid #e9d5ff",
-  },
-  categoryGrid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(4, 1fr)",
-    gap: "8px",
-    marginTop: "18px",
-  },
-  categoryCard: {
-    backgroundColor: "rgba(46, 16, 101, 0.75)",
-    border: "1px solid rgba(192, 132, 252, 0.35)",
-    borderRadius: "16px",
-    padding: "12px 6px",
-    textAlign: "center",
-    cursor: "pointer",
-  },
-  categoryCardActive: {
-    background: "linear-gradient(180deg, #7e22ce 0%, #3b0764 100%)",
-    border: "1.5px solid #fde047",
-    boxShadow: "0 0 18px rgba(253, 224, 71, 0.4)",
-  },
-  formCard: {
-    marginTop: "20px",
-    padding: "24px 20px",
-    borderRadius: "24px",
-    background:
-      "linear-gradient(180deg, rgba(88, 28, 135, 0.55) 0%, rgba(30, 10, 60, 0.9) 100%)",
-    border: "1px solid rgba(253, 224, 71, 0.4)",
-    boxShadow: "0 0 30px rgba(126, 34, 206, 0.4)",
-  },
-  formTitle: {
-    fontSize: "19px",
-    fontWeight: "800",
-    margin: 0,
-    color: "#fff",
-  },
-  twoColGrid: {
-    display: "grid",
-    gridTemplateColumns: "1fr 1fr",
-    gap: "12px",
-  },
-  label: {
-    display: "block",
-    fontSize: "12px",
-    fontWeight: "700",
-    color: "#f3e8ff",
-    marginBottom: "6px",
-  },
-  input: {
-    width: "100%",
-    boxSizing: "border-box",
-    padding: "10px 12px",
-    borderRadius: "12px",
-    border: "1px solid rgba(192, 132, 252, 0.4)",
-    backgroundColor: "#170730",
-    color: "#f3e8ff",
-    fontSize: "13px",
-  },
-  toggleRow: {
-    display: "grid",
-    gridTemplateColumns: "1fr 1fr",
-    gap: "6px",
-  },
-  pillBtn: {
-    padding: "9px 0",
-    borderRadius: "999px",
-    border: "1px solid rgba(192, 132, 252, 0.35)",
-    backgroundColor: "#190836",
-    color: "#d8b4fe",
-    fontSize: "12px",
-    fontWeight: "700",
-    cursor: "pointer",
-  },
-  pillBtnActive: {
-    background: "linear-gradient(90deg, #9333ea, #d946ef)",
-    color: "#ffffff",
-    border: "1px solid #fef08a",
-    boxShadow: "0 0 12px rgba(217, 70, 239, 0.6)",
-  },
-  submitBtn: {
-    width: "100%",
-    marginTop: "18px",
-    padding: "14px",
-    borderRadius: "999px",
-    border: "1px solid #fde047",
-    background: "linear-gradient(90deg, #7e22ce, #d946ef, #7e22ce)",
-    color: "#ffffff",
-    fontSize: "15px",
-    fontWeight: "800",
-    cursor: "pointer",
-    boxShadow: "0 0 22px rgba(217, 70, 239, 0.65)",
-  },
-  privacyNote: {
-    fontSize: "11px",
-    textAlign: "center",
-    color: "#d8b4fe",
-    marginTop: "10px",
-    marginBottom: 0,
-  },
-  resultBox: {
-    marginTop: "16px",
-    padding: "14px",
-    borderRadius: "16px",
-    backgroundColor: "rgba(23, 7, 48, 0.9)",
-    border: "1px solid rgba(253, 224, 71, 0.45)",
-    fontSize: "13px",
-    lineHeight: "1.6",
-    color: "#faf5ff",
-  },
-  footer: {
-    textAlign: "center",
-    padding: "24px 16px",
-    borderTop: "1px solid rgba(216, 180, 254, 0.15)",
-    color: "#d8b4fe",
-    fontSize: "13px",
-  },
-};
