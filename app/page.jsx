@@ -10,6 +10,8 @@ export default function Home() {
   const [calendar, setCalendar] = useState("양력");
   const [category, setCategory] = useState("연애운");
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [result, setResult] = useState("");
 
   const times = [
     "자시 (23:30~01:30)",
@@ -59,15 +61,47 @@ export default function Home() {
     pointerEvents: "none"
   });
 
-  function submitFortune() {
+  async function submitFortune() {
     if (!birthDate) {
       setMessage("생년월일을 먼저 입력해 줘! 💜");
       return;
     }
 
-    setMessage(
-      `입력 완료! ${birthDate} / ${birthTime || "시간 모름"} / ${gender} / ${calendar} / ${category} 상담을 준비할게!`
-    );
+    setMessage("");
+    setResult("");
+    setLoading(true);
+
+    try {
+      const response = await fetch("/api/fortune", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          birthDate,
+          birthTime,
+          gender,
+          calendar,
+          category
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.error || "상담 연결에 실패했어."
+        );
+      }
+
+      setResult(data.result);
+    } catch (error) {
+      setMessage(
+        error.message || "잠시 후 다시 시도해 줘! 💜"
+      );
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -284,6 +318,7 @@ export default function Home() {
         {/* 상담 시작 버튼 */}
         <button
           onClick={submitFortune}
+          disabled={loading}
           aria-label="단이에게 운명 물어보기"
           style={{
             position: "absolute",
@@ -294,10 +329,11 @@ export default function Home() {
             border: "none",
             borderRadius: "40px",
             background: "transparent",
-            cursor: "pointer"
+            cursor: loading ? "wait" : "pointer"
           }}
         />
 
+        {/* 안내 메시지 */}
         {message && (
           <div
             role="status"
@@ -307,7 +343,7 @@ export default function Home() {
               left: "50%",
               bottom: "20px",
               transform: "translateX(-50%)",
-              zIndex: 10,
+              zIndex: 20,
               width: "min(90%, 440px)",
               padding: "15px",
               borderRadius: "15px",
@@ -322,6 +358,119 @@ export default function Home() {
             {message}
             <div style={{ fontSize: "11px", marginTop: "5px" }}>
               화면을 누르면 닫혀요
+            </div>
+          </div>
+        )}
+
+        {/* 상담 중 */}
+        {loading && (
+          <div
+            style={{
+              position: "fixed",
+              inset: 0,
+              zIndex: 30,
+              background: "rgba(15,5,27,0.85)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "20px"
+            }}
+          >
+            <div
+              style={{
+                width: "min(100%, 400px)",
+                padding: "35px 20px",
+                borderRadius: "22px",
+                background: "linear-gradient(145deg,#59347a,#28143e)",
+                color: "white",
+                textAlign: "center",
+                lineHeight: 1.7,
+                boxShadow: "0 0 30px #c58aff"
+              }}
+            >
+              <div style={{ fontSize: "38px" }}>🔮</div>
+              <div style={{ fontSize: "19px", fontWeight: "bold" }}>
+                단이가 운명을 살펴보는 중이야...
+              </div>
+              <div style={{ fontSize: "13px", marginTop: "10px" }}>
+                잠시만 기다려 줘, 언니 💜
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* AI 상담 결과 */}
+        {result && (
+          <div
+            style={{
+              position: "fixed",
+              inset: 0,
+              zIndex: 40,
+              background: "rgba(12,4,22,0.88)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "18px",
+              lineHeight: 1.7
+            }}
+          >
+            <div
+              style={{
+                width: "min(100%, 520px)",
+                maxHeight: "85vh",
+                overflowY: "auto",
+                boxSizing: "border-box",
+                padding: "25px 20px",
+                borderRadius: "22px",
+                border: "1px solid #c58aff",
+                background: "linear-gradient(145deg,#38204f,#1b1029)",
+                color: "#fff",
+                boxShadow: "0 0 30px rgba(197,138,255,0.45)"
+              }}
+            >
+              <div style={{ textAlign: "center", fontSize: "32px" }}>
+                🔮
+              </div>
+              <h2
+                style={{
+                  textAlign: "center",
+                  color: "#e7c5ff",
+                  fontSize: "22px",
+                  margin: "5px 0 18px"
+                }}
+              >
+                단이의 {category} 풀이
+              </h2>
+
+              <div
+                style={{
+                  whiteSpace: "pre-wrap",
+                  overflowWrap: "break-word",
+                  fontSize: "14px",
+                  lineHeight: 1.9
+                }}
+              >
+                {result}
+              </div>
+
+              <button
+                onClick={() => setResult("")}
+                style={{
+                  display: "block",
+                  width: "100%",
+                  marginTop: "25px",
+                  padding: "13px",
+                  border: "1px solid #e4c0ff",
+                  borderRadius: "30px",
+                  background: "linear-gradient(135deg,#c78af4,#9460d2)",
+                  color: "white",
+                  fontWeight: "bold",
+                  fontSize: "15px",
+                  cursor: "pointer"
+                }}
+              >
+                상담소로 돌아가기
+              </button>
             </div>
           </div>
         )}
