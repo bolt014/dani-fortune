@@ -21,7 +21,7 @@ export default function Home() {
       </h2>
 
       <img
-        src="/%EB%8B%A8%EC%9D%B4.webp"
+        src="https://raw.githubusercontent.com/bolt014/dani-fortune/main/%EB%8B%A8%EC%9D%B4.webp"
         alt="단이 캐릭터"
         style={{
           width: "280px",
