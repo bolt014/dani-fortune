@@ -71,10 +71,10 @@ ${category}에 대해 자세하고 읽기 쉽게 상담해 줘.
             }
           ],
           generationConfig: {
-            temperature: 0.8,
-            maxOutputTokens: 2500
+            maxOutputTokens: 1500
           }
-        })
+        }),
+        signal: AbortSignal.timeout(8000)
       }
     );
 
@@ -84,9 +84,7 @@ ${category}에 대해 자세하고 읽기 쉽게 상담해 줘.
       console.error("Gemini API 오류:", data);
       return Response.json(
         {
-          error:
-            data.error?.message ||
-            "Gemini 상담 연결에 실패했어."
+          error: data.error?.message || "Gemini 상담 연결에 실패했어."
         },
         { status: response.status }
       );
@@ -100,7 +98,7 @@ ${category}에 대해 자세하고 읽기 쉽게 상담해 줘.
 
     if (!result) {
       return Response.json(
-        { error: "상담 결과를 받아오지 못했어." },
+        { error: "상담 결과를 받아오지 못했어. 다시 시도해 줘." },
         { status: 500 }
       );
     }
@@ -111,7 +109,11 @@ ${category}에 대해 자세하고 읽기 쉽게 상담해 줘.
     console.error("상담 서버 오류:", error);
 
     return Response.json(
-      { error: "상담 중 문제가 생겼어. 다시 시도해 줘." },
+      {
+        error: error.name === "TimeoutError"
+          ? "단이가 답변을 준비하는 데 시간이 너무 오래 걸렸어. 다시 시도해 줘."
+          : "상담 중 문제가 생겼어. 다시 시도해 줘."
+      },
       { status: 500 }
     );
   }
