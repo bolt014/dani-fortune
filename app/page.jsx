@@ -3,11 +3,14 @@
 
 import { useState, useEffect } from "react";
 
+const base =
+  "https://raw.githubusercontent.com/bolt014/dani-fortune/main";
+
 const frames = {
-  idle: "/dani-idle.png",
-  smile: "/dani-smile.png",
-  talk: "/dani-talk.png",
-  wave: "/dani-wave.png",
+  idle: `${base}/dani-idle.png`,
+  smile: `${base}/dani-smile.png`,
+  talk: `${base}/dani-talk.png`,
+  wave: `${base}/dani-wave.png`,
 };
 
 const lines = [
@@ -84,7 +87,6 @@ export default function Home() {
           object-fit: contain;
           animation: float 3s ease-in-out infinite;
           filter: drop-shadow(0 12px 18px #a67bd655);
-          transition: opacity .2s ease;
         }
         .speech {
           animation: appear .4s ease;
@@ -160,7 +162,8 @@ export default function Home() {
         alt="단이"
         className="dani"
         onError={(e) => {
-          e.currentTarget.src = "/dani-idle.png";
+          e.currentTarget.onerror = null;
+          e.currentTarget.src = `${base}/dani-idle.png`;
         }}
       />
 
